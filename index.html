@@ -1,54 +1,326 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Javier García — Full-Stack Developer</title>
+  <meta name="description" content="Portfolio de Javier García, desarrollador Full-Stack multiplataforma (Flutter, Spring Boot, React, PostgreSQL). Proyectos reales desplegados en la nube." />
+  <meta property="og:title" content="Javier García — Full-Stack Developer" />
+  <meta property="og:description" content="Desarrollador Full-Stack creando aplicaciones multiplataforma con Flutter, Java/Spring Boot, React y PostgreSQL." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/styles.css" />
-  <title>My Developer Profile</title>
 </head>
 
 <body>
-  <div class="container">
-    <h1>Javier Garcia</h1>
-    <h2>Full-Stack Developer</h2>
+  <div class="bg-glow" aria-hidden="true"></div>
 
-    <p class="paragraph">
-      This is my small presentation, I have been programming various
-      cross-platform applications since 2025.
-    </p>
-    <p class="paragraph">You can explore my project portfolio in my public Github profile.</p>
+  <!-- Navbar -->
+  <header class="navbar" id="top">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Javier García">
+        <span class="brand-mark">JG</span>
+        <span class="brand-text">Javier García</span>
+      </a>
 
-    <hr />
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#about" data-i18n="nav.about">Sobre mí</a>
+        <a href="#stack" data-i18n="nav.stack">Stack</a>
+        <a href="#projects" data-i18n="nav.projects">Proyectos</a>
+        <a href="#contact" data-i18n="nav.contact">Contacto</a>
+      </nav>
 
-    <h2>Core Tech</h2>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn lang-btn" id="langToggle" aria-label="Cambiar idioma" title="ES / EN">EN</button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Cambiar tema" title="Claro / Oscuro">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
 
-    <ul>
-      <li>JavaScript<img
-          src="https://static.vecteezy.com/system/resources/thumbnails/027/127/463/small_2x/javascript-logo-javascript-icon-transparent-free-png.png"
-          alt="JS" class="tech-badge"></li>
-      <li>Java<img src="https://i.postimg.cc/W4bBNY5v/icons8-logotipo-de-java-coffee-cup-48.png" alt="Java"
-          class="tech-badge"></li>
-      <li>Python<img src="https://i.postimg.cc/xdTwfp6V/icons8-python-48.png" alt="Python" class="tech-badge"></li>
-      <li>SQL<img src="https://i.postimg.cc/q7MPJDjP/icons8-sql-48-(2).png" alt="SQL" class="tech-badge"></li>
-      <li>HTML<img src="https://i.postimg.cc/HLsqYv6D/icons8-html-5-48.png" alt="HTML" class="tech-badge"></li>
-      <li>CSS<img src="https://i.postimg.cc/258sk90Y/icons8-css3-48.png" alt="CSS" class="tech-badge"></li>
-    </ul>
-  </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#about" data-i18n="nav.about">Sobre mí</a>
+      <a href="#stack" data-i18n="nav.stack">Stack</a>
+      <a href="#projects" data-i18n="nav.projects">Proyectos</a>
+      <a href="#contact" data-i18n="nav.contact">Contacto</a>
+    </div>
+  </header>
 
-  <div class="github-bubble">
-    <a href="https://github.com/J44v11" target="_blank">
-      <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub" class="github-icon">
-    </a>
-  </div>
+  <main>
+    <!-- Hero -->
+    <section class="hero section">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero.badge">Desarrollando apps multiplataforma desde 2025</span>
+          </div>
+          <h1>
+            <span data-i18n="hero.greeting">Hola, soy</span>
+            <span class="gradient-text">Javier García</span>
+          </h1>
+          <p class="hero-role">Full-Stack Developer</p>
+          <p class="hero-desc" data-i18n="hero.desc">
+            Diseño y construyo aplicaciones web y multiplataforma completas: desde interfaces rápidas y responsivas en Flutter y React hasta APIs seguras en Spring Boot con PostgreSQL, Open Banking, WebAuthn y despliegue en la nube.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">Ver proyectos</a>
+            <a href="https://github.com/J44v11" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="btn-icon"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="#contact" class="btn btn-ghost" data-i18n="hero.ctaContact">Contacto</a>
+          </div>
+        </div>
 
-  <footer>
+        <aside class="code-card reveal" aria-label="Resumen técnico">
+          <div class="code-card-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="code-filename">javier.profile.json</span>
+          </div>
+          <pre class="code-body"><code><span class="tok-punc">{</span>
+  <span class="tok-key">"name"</span><span class="tok-punc">:</span> <span class="tok-str">"Javier García"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"role"</span><span class="tok-punc">:</span> <span class="tok-str">"Full-Stack Developer"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"since"</span><span class="tok-punc">:</span> <span class="tok-num">2025</span><span class="tok-punc">,</span>
+  <span class="tok-key">"focus"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span>
+    <span class="tok-str">"Cross-Platform Apps"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"Spring Boot APIs"</span><span class="tok-punc">,</span>
+    <span class="tok-str">"Security &amp; Cloud"</span>
+  <span class="tok-punc">],</span>
+  <span class="tok-key">"github"</span><span class="tok-punc">:</span> <span class="tok-str">"github.com/J44v11"</span>
+<span class="tok-punc">}</span></code></pre>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Sobre mí / Pilares -->
+    <section class="section" id="about">
+      <div class="section-header reveal">
+        <span class="eyebrow" data-i18n="about.eyebrow">Enfoque</span>
+        <h2 data-i18n="about.title">Cómo construyo software</h2>
+      </div>
+      <div class="pillars-grid">
+        <article class="card pillar reveal">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+          </div>
+          <h3 data-i18n="about.p1Title">Apps Multiplataforma</h3>
+          <p data-i18n="about.p1Desc">Interfaces limpias, rápidas y 100% responsivas para PC, tablet y móvil con Flutter Web/Desktop, React y PWAs instalables.</p>
+        </article>
+
+        <article class="card pillar reveal">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3 data-i18n="about.p2Title">Backend &amp; Seguridad Real</h3>
+          <p data-i18n="about.p2Desc">APIs REST en Java 21 + Spring Boot y PostgreSQL con JWT, Face ID / Passkeys (WebAuthn), 2FA (TOTP/Email) e integraciones PSD2.</p>
+        </article>
+
+        <article class="card pillar reveal">
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          </div>
+          <h3 data-i18n="about.p3Title">Despliegue Cloud &amp; CI/CD</h3>
+          <p data-i18n="about.p3Desc">Flujo de producción completo con Docker, Vercel, Render, Neon PostgreSQL, migraciones Flyway y monitorización continua.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Stack Técnico -->
+    <section class="section" id="stack">
+      <div class="section-header reveal">
+        <span class="eyebrow" data-i18n="stack.eyebrow">Tecnologías</span>
+        <h2 data-i18n="stack.title">Core Tech &amp; Herramientas</h2>
+      </div>
+
+      <div class="stack-grid">
+        <div class="card stack-group reveal">
+          <h3 data-i18n="stack.languages">Lenguajes</h3>
+          <div class="chip-list">
+            <span class="tech-chip"><span class="chip-dot c-java"></span>Java 21</span>
+            <span class="tech-chip"><span class="chip-dot c-dart"></span>Dart</span>
+            <span class="tech-chip"><span class="chip-dot c-js"></span>JavaScript</span>
+            <span class="tech-chip"><span class="chip-dot c-ts"></span>TypeScript</span>
+            <span class="tech-chip"><span class="chip-dot c-py"></span>Python</span>
+            <span class="tech-chip"><span class="chip-dot c-sql"></span>SQL</span>
+            <span class="tech-chip"><span class="chip-dot c-html"></span>HTML5 / CSS3</span>
+            <span class="tech-chip"><span class="chip-dot c-cpp"></span>C++</span>
+          </div>
+        </div>
+
+        <div class="card stack-group reveal">
+          <h3 data-i18n="stack.frameworks">Frameworks &amp; UI</h3>
+          <div class="chip-list">
+            <span class="tech-chip"><span class="chip-dot c-flutter"></span>Flutter</span>
+            <span class="tech-chip"><span class="chip-dot c-spring"></span>Spring Boot</span>
+            <span class="tech-chip"><span class="chip-dot c-react"></span>React 19</span>
+            <span class="tech-chip"><span class="chip-dot c-vite"></span>Vite</span>
+            <span class="tech-chip"><span class="chip-dot c-tw"></span>Tailwind CSS</span>
+            <span class="tech-chip"><span class="chip-dot c-sec"></span>Spring Security / JWT</span>
+          </div>
+        </div>
+
+        <div class="card stack-group reveal">
+          <h3 data-i18n="stack.cloud">Datos &amp; Cloud</h3>
+          <div class="chip-list">
+            <span class="tech-chip"><span class="chip-dot c-pg"></span>PostgreSQL / Neon</span>
+            <span class="tech-chip"><span class="chip-dot c-docker"></span>Docker</span>
+            <span class="tech-chip"><span class="chip-dot c-flyway"></span>Flyway</span>
+            <span class="tech-chip"><span class="chip-dot c-vercel"></span>Vercel</span>
+            <span class="tech-chip"><span class="chip-dot c-render"></span>Render</span>
+            <span class="tech-chip"><span class="chip-dot c-git"></span>Git &amp; GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section class="section" id="projects">
+      <div class="section-header reveal">
+        <span class="eyebrow" data-i18n="projects.eyebrow">Portfolio</span>
+        <h2 data-i18n="projects.title">Proyectos destacados</h2>
+      </div>
+
+      <div class="projects-grid">
+        <article class="card project-card reveal">
+          <div class="project-top">
+            <span class="project-tag">Full-Stack · FinTech</span>
+            <a href="https://nexocash.vercel.app" target="_blank" rel="noopener noreferrer" class="project-ext" aria-label="Abrir NexoCash">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <h3>NexoCash</h3>
+          <p data-i18n="projects.nexocash">
+            App multiusuario de control mensual de gastos con sincronización bancaria real PSD2 (Enable Banking / ING), autocategorización inteligente, suscripciones, presupuestos, Passkeys (Face ID) y 2FA.
+          </p>
+          <div class="project-stack">
+            <span>Flutter Web</span><span>Spring Boot</span><span>PostgreSQL</span><span>WebAuthn</span><span>PSD2</span>
+          </div>
+          <div class="project-links">
+            <a href="https://nexocash.vercel.app" target="_blank" rel="noopener noreferrer" class="link-btn" data-i18n="projects.live">Ver app</a>
+          </div>
+        </article>
+
+        <article class="card project-card reveal">
+          <div class="project-top">
+            <span class="project-tag">Full-Stack · EdTech</span>
+            <a href="https://gestionclasesapp.vercel.app" target="_blank" rel="noopener noreferrer" class="project-ext" aria-label="Abrir Gestión de Clases">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <h3 data-i18n="projects.clasesTitle">Gestión de Clases</h3>
+          <p data-i18n="projects.clases">
+            Plataforma multiplataforma para organizar clases, alumnos, horarios, métricas visuales y copias de seguridad cifradas sincronizadas con backend REST.
+          </p>
+          <div class="project-stack">
+            <span>Flutter</span><span>Spring Boot</span><span>Docker</span><span>Charts</span>
+          </div>
+          <div class="project-links">
+            <a href="https://gestionclasesapp.vercel.app" target="_blank" rel="noopener noreferrer" class="link-btn" data-i18n="projects.live">Ver app</a>
+          </div>
+        </article>
+
+        <article class="card project-card reveal">
+          <div class="project-top">
+            <span class="project-tag">Full-Stack · Social</span>
+            <a href="https://amigo-invisible-front.vercel.app" target="_blank" rel="noopener noreferrer" class="project-ext" aria-label="Abrir Amigo Invisible">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <h3>Amigo Invisible</h3>
+          <p data-i18n="projects.amigo">
+            Aplicación web para crear grupos, gestionar participantes y realizar sorteos privados de amigo invisible con frontend ágil en React y API en Spring Boot.
+          </p>
+          <div class="project-stack">
+            <span>React 19</span><span>TypeScript</span><span>Tailwind</span><span>Spring Boot</span>
+          </div>
+          <div class="project-links">
+            <a href="https://amigo-invisible-front.vercel.app" target="_blank" rel="noopener noreferrer" class="link-btn" data-i18n="projects.live">Ver app</a>
+          </div>
+        </article>
+
+        <article class="card project-card reveal">
+          <div class="project-top">
+            <span class="project-tag">PWA · 100% Offline</span>
+            <a href="https://copiloto-29n-mesa-8b-ahz8.vercel.app" target="_blank" rel="noopener noreferrer" class="project-ext" aria-label="Abrir Copiloto 29N">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <h3>Copiloto 29N</h3>
+          <p data-i18n="projects.copiloto">
+            Guía operativa interactiva 100% offline diseñada como PWA multiplataforma para consulta rápida de protocolos y procedimientos en campo.
+          </p>
+          <div class="project-stack">
+            <span>Flutter Web</span><span>PWA Offline</span><span>Vercel</span>
+          </div>
+          <div class="project-links">
+            <a href="https://copiloto-29n-mesa-8b-ahz8.vercel.app" target="_blank" rel="noopener noreferrer" class="link-btn" data-i18n="projects.live">Ver app</a>
+          </div>
+        </article>
+
+        <article class="card project-card project-card-wide reveal">
+          <div class="project-top">
+            <span class="project-tag">Windows · C++ / Windhawk</span>
+            <a href="https://github.com/J44v11" target="_blank" rel="noopener noreferrer" class="project-ext" aria-label="Ver GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <h3 data-i18n="projects.windhawkTitle">Mods Nativos para Windows (Windhawk)</h3>
+          <p data-i18n="projects.windhawk">
+            Colección de utilidades nativas integradas en la barra de tareas de Windows: monitor de CPU/RAM/GPU/red y temperaturas en tiempo real, panel de uso de IA, ocultación inteligente de barra y topbar de Spotify estilo macOS.
+          </p>
+          <div class="project-stack">
+            <span>C++</span><span>Win32 API</span><span>Python</span><span>PowerShell</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/J44v11" target="_blank" rel="noopener noreferrer" class="link-btn" data-i18n="projects.viewGithub">Explorar en GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="section" id="contact">
+      <div class="card contact-card reveal">
+        <span class="eyebrow" data-i18n="contact.eyebrow">Contacto</span>
+        <h2 data-i18n="contact.title">¿Hablamos?</h2>
+        <p data-i18n="contact.desc">
+          Puedes explorar mi código en GitHub o escribirme directamente por correo electrónico.
+        </p>
+        <div class="contact-actions">
+          <a href="mailto:javiergarcialopez106@gmail.com" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>javiergarcialopez106@gmail.com</span>
+          </a>
+          <button type="button" class="btn btn-secondary" id="copyEmailBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="contact.copy">Copiar correo</span>
+          </button>
+          <a href="https://github.com/J44v11" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <span>github.com/J44v11</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
     <p>
-      &copy;
-      <span id="currentYear"></span>
-      Javier Garcia - All rights reserved.
+      &copy; <span id="currentYear"></span> Javier García · <span data-i18n="footer.rights">Todos los derechos reservados.</span>
     </p>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./js/app.js"></script>
 </body>

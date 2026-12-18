@@ -1,14 +1,10 @@
-# Javier Garcia
-## Full-stack Developer
+# Javier García — Personal Web
 
-> Esta es mi pequeña presentacion, llevo programando desde 2025 diversas aplicaciones multiplataforma
-> Pueden explorar mi portfolio de proyectto en mi perfil publico de Github.
+Portfolio personal de **Javier García** (Full-Stack Developer), construido en **HTML5 + CSS3 + JavaScript vanilla** sin dependencias de build, optimizado para despliegue inmediato en **Vercel**.
 
-## Core Tech
-
-- JavaScript
-- Java
-- HTML
-- CSS
-- Python
-- SQL
+## Características
+- Responsive para **PC, Tablet y Móvil** (con menú móvil).
+- Cambio de **Modo Oscuro / Claro** con persistencia en `localStorage`.
+- Soporte bilingüe **Español / Inglés** (`ES` / `EN`).
+- Proyectos reales desplegados (`NexoCash`, `Gestión de Clases`, `Amigo Invisible`, `Copiloto 29N`, mods `Windhawk`).
+- Favicon SVG propio, meta SEO/OpenGraph y cabeceras de seguridad en `vercel.json`.
