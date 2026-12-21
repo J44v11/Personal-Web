@@ -1,189 +1,372 @@
 (() => {
   const translations = {
     es: {
-      "nav.about": "Sobre mí",
-      "nav.stack": "Stack",
+      "meta.title": "Javier García — Full-Stack Developer",
+      "meta.desc": "Portfolio de Javier García, desarrollador Full-Stack multiplataforma (Flutter, Spring Boot, React, PostgreSQL). Proyectos reales desplegados en la nube.",
+      "a11y.skip": "Saltar al contenido",
+      "a11y.brand": "Javier García — Inicio",
+      "a11y.nav": "Navegación principal",
+      "a11y.showcase": "Vista rápida de arquitectura de proyectos",
+      "a11y.showcaseTabs": "Proyectos en vista rápida",
+      "a11y.newTab": "(abre en una pestaña nueva)",
+      "a11y.openNexo": "Abrir aplicación NexoCash en una pestaña nueva",
+      "a11y.openClases": "Abrir Gestión de Clases en una pestaña nueva",
+      "a11y.openAmigo": "Abrir Amigo Invisible en una pestaña nueva",
+      "a11y.openCopiloto": "Abrir Copiloto 29N en una pestaña nueva",
+      "a11y.openWindhawk": "Explorar mods de Windhawk en GitHub en una pestaña nueva",
+      "a11y.langToEn": "Cambiar idioma a inglés",
+      "a11y.langToEs": "Cambiar idioma a español",
+      "a11y.themeToLight": "Cambiar a tema claro",
+      "a11y.themeToDark": "Cambiar a tema oscuro",
+      "a11y.menuOpen": "Abrir menú",
+      "a11y.menuClose": "Cerrar menú",
+      "nav.about": "Enfoque",
       "nav.projects": "Proyectos",
+      "nav.stack": "Tecnologías",
       "nav.contact": "Contacto",
-      "hero.badge": "Desarrollando apps multiplataforma desde 2025",
-      "hero.greeting": "Hola, soy",
-      "hero.desc": "Diseño y construyo aplicaciones web y multiplataforma completas: desde interfaces rápidas y responsivas en Flutter y React hasta APIs seguras en Spring Boot con PostgreSQL, Open Banking, WebAuthn y despliegue en la nube.",
+      "hero.role": "Desarrollador Full-Stack · Aplicaciones multiplataforma",
+      "hero.desc": "Construyo aplicaciones completas pensadas para uso real: interfaces rápidas en Flutter y React conectadas a APIs seguras en Spring Boot y PostgreSQL, desplegadas en la nube.",
       "hero.ctaProjects": "Ver proyectos",
-      "hero.ctaContact": "Contacto",
-      "about.eyebrow": "Enfoque",
-      "about.title": "Cómo construyo software",
-      "about.p1Title": "Apps Multiplataforma",
-      "about.p1Desc": "Interfaces limpias, rápidas y 100% responsivas para PC, tablet y móvil con Flutter Web/Desktop, React y PWAs instalables.",
-      "about.p2Title": "Backend & Seguridad Real",
-      "about.p2Desc": "APIs REST en Java 21 + Spring Boot y PostgreSQL con JWT, Face ID / Passkeys (WebAuthn), 2FA (TOTP/Email) e integraciones PSD2.",
-      "about.p3Title": "Despliegue Cloud & CI/CD",
-      "about.p3Desc": "Flujo de producción completo con Docker, Vercel, Render, Neon PostgreSQL, migraciones Flyway y monitorización continua.",
-      "stack.eyebrow": "Tecnologías",
-      "stack.title": "Core Tech & Herramientas",
-      "stack.languages": "Lenguajes",
-      "stack.frameworks": "Frameworks & UI",
-      "stack.cloud": "Datos & Cloud",
-      "projects.eyebrow": "Portfolio",
-      "projects.title": "Proyectos destacados",
-      "projects.nexocash": "App multiusuario de control mensual de gastos con sincronización bancaria real PSD2 (Enable Banking / ING), autocategorización inteligente, suscripciones, presupuestos, Passkeys (Face ID) y 2FA.",
+      "hero.fact1Label": "Apps en producción",
+      "hero.fact2Label": "Especialidad",
+      "hero.fact2Val": "Flutter · Spring Boot",
+      "hero.fact3Label": "Programando desde",
+      "showcase.nexoTitle": "Control mensual de gastos",
+      "showcase.nexoDesc": "Conecta con tu banco en modo solo lectura, categoriza movimientos y gestiona suscripciones reales.",
+      "showcase.specAuth": "Acceso",
+      "showcase.specSync": "Sincronización",
+      "showcase.specInfra": "Infraestructura",
+      "showcase.openNexo": "Abrir nexocash.vercel.app",
+      "showcase.clasesTitle": "Gestión de Clases",
+      "showcase.clasesDesc": "Organiza alumnos, horarios y evolución académica con copias de seguridad cifradas.",
+      "showcase.specFront": "Interfaz",
+      "showcase.specBack": "API",
+      "showcase.specData": "Copias",
+      "showcase.openClases": "Abrir gestionclasesapp.vercel.app",
+      "showcase.whTitle": "Mods de barra de tareas",
+      "showcase.whDesc": "Cuatro utilidades nativas ligeras escritas en C++ integradas directamente en el shell de Windows.",
+      "showcase.whCpu": "CPU, RAM, GPU y red",
+      "showcase.whAi": "Cuota Claude / AG",
+      "showcase.whUi": "Topbar y auto-ocultado",
+      "showcase.openGithub": "Ver perfil en GitHub",
+      "projects.title": "Proyectos en producción",
+      "projects.lead": "Aplicaciones reales diseñadas, programadas y desplegadas de principio a fin.",
+      "projects.flagship": "Proyecto destacado · FinTech",
+      "projects.nexocash": "Control mensual de gastos personales con sincronización bancaria real (ING vía Enable Banking), autocategorización inteligente de movimientos, seguimiento de suscripciones, presupuestos, devoluciones netas, Face ID y 2FA.",
+      "projects.openApp": "Abrir app",
+      "projects.privateRepo": "Código privado",
       "projects.clasesTitle": "Gestión de Clases",
-      "projects.clases": "Plataforma multiplataforma para organizar clases, alumnos, horarios, métricas visuales y copias de seguridad cifradas sincronizadas con backend REST.",
-      "projects.amigo": "Aplicación web para crear grupos, gestionar participantes y realizar sorteos privados de amigo invisible con frontend ágil en React y API en Spring Boot.",
-      "projects.copiloto": "Guía operativa interactiva 100% offline diseñada como PWA multiplataforma para consulta rápida de protocolos y procedimientos en campo.",
-      "projects.windhawkTitle": "Mods Nativos para Windows (Windhawk)",
-      "projects.windhawk": "Colección de utilidades nativas integradas en la barra de tareas de Windows: monitor de CPU/RAM/GPU/red y temperaturas en tiempo real, panel de uso de IA, ocultación inteligente de barra y topbar de Spotify estilo macOS.",
-      "projects.live": "Ver app",
-      "projects.viewGithub": "Explorar en GitHub",
-      "contact.eyebrow": "Contacto",
+      "projects.clases": "Organiza alumnos, horarios y evolución visual con copias de seguridad cifradas sincronizadas contra una API REST.",
+      "projects.amigo": "Crea grupos, gestiona participantes y ejecuta sorteos privados de forma instantánea con interfaz en React y backend en Spring Boot.",
+      "projects.copiloto": "Guía operativa interactiva 100 % offline diseñada como PWA para consultar protocolos y procedimientos en campo sin conexión.",
+      "projects.windhawkTitle": "Mods para Windhawk",
+      "projects.windhawk": "Utilidades nativas para la barra de tareas de Windows: monitor de hardware/red y temperaturas, cuotas de IA, ocultación inteligente y topbar de Spotify.",
+      "projects.viewGithub": "Ver en GitHub",
+      "about.title": "Cómo construyo software",
+      "about.p1Title": "Interfaces multiplataforma",
+      "about.p1Desc": "Experiencias rápidas y responsivas para PC, tablet y móvil con Flutter Web/Desktop, React y PWAs instalables con especial cuidado en legibilidad y micro-interacciones.",
+      "about.p2Title": "Backend seguro desde el diseño",
+      "about.p2Desc": "APIs REST en Java 21 y Spring Boot sobre PostgreSQL con autenticación JWT, Face ID / Passkeys (WebAuthn), verificación en dos pasos (TOTP y correo) e integraciones bancarias PSD2.",
+      "about.p3Title": "Despliegue y mantenimiento real",
+      "about.p3Desc": "Flujos completos con Docker, Vercel, Render, Neon PostgreSQL, migraciones versionadas con Flyway y monitorización de disponibilidad en producción.",
+      "stack.title": "Tecnologías principales",
+      "stack.core": "Núcleo diario",
+      "stack.secondary": "Web y sistemas",
+      "stack.infra": "Datos y despliegue",
       "contact.title": "¿Hablamos?",
-      "contact.desc": "Puedes explorar mi código en GitHub o escribirme directamente por correo electrónico.",
+      "contact.desc": "Escríbeme directamente por correo o revisa mis proyectos públicos en GitHub.",
+      "contact.send": "Enviar correo",
       "contact.copy": "Copiar correo",
+      "contact.copiedBtn": "¡Copiado!",
       "footer.rights": "Todos los derechos reservados.",
-      "toast.copied": "Correo copiado al portapapeles"
+      "toast.copied": "Correo copiado al portapapeles",
+      "toast.copyFail": "No se pudo copiar automáticamente. Selecciona el correo manualmente."
     },
     en: {
-      "nav.about": "About",
-      "nav.stack": "Stack",
+      "meta.title": "Javier García — Full-Stack Developer",
+      "meta.desc": "Portfolio of Javier García, cross-platform Full-Stack developer (Flutter, Spring Boot, React, PostgreSQL). Real production apps deployed in the cloud.",
+      "a11y.skip": "Skip to content",
+      "a11y.brand": "Javier García — Home",
+      "a11y.nav": "Primary navigation",
+      "a11y.showcase": "Quick preview of project architecture",
+      "a11y.showcaseTabs": "Featured projects preview",
+      "a11y.newTab": "(opens in a new tab)",
+      "a11y.openNexo": "Open NexoCash app in a new tab",
+      "a11y.openClases": "Open Class Manager in a new tab",
+      "a11y.openAmigo": "Open Secret Santa app in a new tab",
+      "a11y.openCopiloto": "Open Copiloto 29N in a new tab",
+      "a11y.openWindhawk": "Explore Windhawk mods on GitHub in a new tab",
+      "a11y.langToEn": "Switch language to English",
+      "a11y.langToEs": "Switch language to Spanish",
+      "a11y.themeToLight": "Switch to light theme",
+      "a11y.themeToDark": "Switch to dark theme",
+      "a11y.menuOpen": "Open menu",
+      "a11y.menuClose": "Close menu",
+      "nav.about": "Approach",
       "nav.projects": "Projects",
+      "nav.stack": "Tech Stack",
       "nav.contact": "Contact",
-      "hero.badge": "Building cross-platform apps since 2025",
-      "hero.greeting": "Hi, I'm",
-      "hero.desc": "I design and build end-to-end web and cross-platform applications: from fast, responsive interfaces in Flutter and React to secure Spring Boot APIs with PostgreSQL, Open Banking, WebAuthn and cloud deployments.",
+      "hero.role": "Full-Stack Developer · Cross-platform applications",
+      "hero.desc": "I build complete applications designed for real daily use: fast Flutter and React interfaces connected to secure Spring Boot and PostgreSQL APIs deployed in the cloud.",
       "hero.ctaProjects": "View projects",
-      "hero.ctaContact": "Contact",
-      "about.eyebrow": "Focus",
-      "about.title": "How I build software",
-      "about.p1Title": "Cross-Platform Apps",
-      "about.p1Desc": "Clean, fast and fully responsive UIs for desktop, tablet and mobile using Flutter Web/Desktop, React and installable PWAs.",
-      "about.p2Title": "Backend & Real Security",
-      "about.p2Desc": "REST APIs with Java 21 + Spring Boot and PostgreSQL featuring JWT, Face ID / Passkeys (WebAuthn), 2FA (TOTP/Email) and PSD2 integrations.",
-      "about.p3Title": "Cloud & CI/CD",
-      "about.p3Desc": "Production workflows using Docker, Vercel, Render, Neon PostgreSQL, Flyway migrations and automated uptime monitoring.",
-      "stack.eyebrow": "Technologies",
-      "stack.title": "Core Tech & Tools",
-      "stack.languages": "Languages",
-      "stack.frameworks": "Frameworks & UI",
-      "stack.cloud": "Data & Cloud",
-      "projects.eyebrow": "Portfolio",
-      "projects.title": "Featured projects",
-      "projects.nexocash": "Multi-user personal expense tracker with live PSD2 bank sync (Enable Banking / ING), smart auto-categorization, subscriptions, budgets, Face ID Passkeys and 2FA.",
+      "hero.fact1Label": "Apps in production",
+      "hero.fact2Label": "Core focus",
+      "hero.fact2Val": "Flutter · Spring Boot",
+      "hero.fact3Label": "Coding since",
+      "showcase.nexoTitle": "Monthly expense tracker",
+      "showcase.nexoDesc": "Connects read-only to your bank, auto-categorizes transactions, and tracks real subscriptions.",
+      "showcase.specAuth": "Auth",
+      "showcase.specSync": "Bank Sync",
+      "showcase.specInfra": "Infrastructure",
+      "showcase.openNexo": "Open nexocash.vercel.app",
+      "showcase.clasesTitle": "Class Manager",
+      "showcase.clasesDesc": "Manage students, schedules, and visual progress with encrypted cloud backups.",
+      "showcase.specFront": "Frontend",
+      "showcase.specBack": "API",
+      "showcase.specData": "Backups",
+      "showcase.openClases": "Open gestionclasesapp.vercel.app",
+      "showcase.whTitle": "Taskbar mods",
+      "showcase.whDesc": "Four lightweight native C++ utilities integrated directly into the Windows shell.",
+      "showcase.whCpu": "CPU, RAM, GPU & network",
+      "showcase.whAi": "Claude / AG quota",
+      "showcase.whUi": "Topbar & auto-hide",
+      "showcase.openGithub": "View GitHub profile",
+      "projects.title": "Production projects",
+      "projects.lead": "Real applications designed, engineered, and deployed end to end.",
+      "projects.flagship": "Featured project · FinTech",
+      "projects.nexocash": "Personal monthly expense tracker with live bank sync (ING via Enable Banking), smart auto-categorization, subscription tracking, budgets, net refund accounting, Face ID, and 2FA.",
+      "projects.openApp": "Open app",
+      "projects.privateRepo": "Private repository",
       "projects.clasesTitle": "Class Manager",
-      "projects.clases": "Cross-platform app to manage classes, students, schedules, visual analytics and encrypted backups synced with a REST backend.",
-      "projects.amigo": "Web app to create groups, manage participants and run private Secret Santa draws with a fast React frontend and Spring Boot API.",
+      "projects.clases": "Organize students, schedules, and visual charts with encrypted backups synced to a REST API.",
+      "projects.amigo": "Create groups, manage participants, and run private Secret Santa draws with a React frontend and Spring Boot backend.",
       "projects.copiloto": "100% offline interactive operational guide built as a cross-platform PWA for fast field reference.",
-      "projects.windhawkTitle": "Native Windows Mods (Windhawk)",
-      "projects.windhawk": "Suite of native Windows taskbar utilities: real-time CPU/RAM/GPU/network & temperature monitor, AI subscription usage panel, smart taskbar auto-hide and macOS-style Spotify topbar.",
-      "projects.live": "Open app",
-      "projects.viewGithub": "Explore on GitHub",
-      "contact.eyebrow": "Contact",
+      "projects.windhawkTitle": "Windhawk Mods",
+      "projects.windhawk": "Native Windows taskbar utilities: real-time hardware/network & temperature monitor, AI quota panel, smart auto-hide, and Spotify topbar.",
+      "projects.viewGithub": "View on GitHub",
+      "about.title": "How I build software",
+      "about.p1Title": "Cross-platform interfaces",
+      "about.p1Desc": "Fast, responsive experiences across desktop, tablet, and mobile with Flutter Web/Desktop, React, and installable PWAs focused on readability and micro-interactions.",
+      "about.p2Title": "Security-first backend",
+      "about.p2Desc": "REST APIs in Java 21 and Spring Boot over PostgreSQL featuring JWT auth, Face ID / Passkeys (WebAuthn), 2FA (TOTP & email), and PSD2 banking integrations.",
+      "about.p3Title": "Real cloud deployment",
+      "about.p3Desc": "End-to-end production workflows using Docker, Vercel, Render, Neon PostgreSQL, versioned Flyway migrations, and uptime monitoring.",
+      "stack.title": "Core technologies",
+      "stack.core": "Daily core",
+      "stack.secondary": "Web & systems",
+      "stack.infra": "Data & cloud",
       "contact.title": "Let's talk",
-      "contact.desc": "Explore my repositories on GitHub or reach out directly by email.",
+      "contact.desc": "Write to me directly by email or explore my public repositories on GitHub.",
+      "contact.send": "Send email",
       "contact.copy": "Copy email",
+      "contact.copiedBtn": "Copied!",
       "footer.rights": "All rights reserved.",
-      "toast.copied": "Email copied to clipboard"
+      "toast.copied": "Email copied to clipboard",
+      "toast.copyFail": "Could not copy automatically. Please select the email manually."
     }
   };
 
-  // Dynamic year
+  const html = document.documentElement;
   const yearEl = document.getElementById("currentYear");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // Theme toggle
-  const html = document.documentElement;
-  const savedTheme = localStorage.getItem("jg_theme");
-  if (savedTheme === "light" || savedTheme === "dark") {
-    html.setAttribute("data-theme", savedTheme);
-  }
-
-  const themeBtn = document.getElementById("themeToggle");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      html.setAttribute("data-theme", next);
-      localStorage.setItem("jg_theme", next);
-    });
-  }
-
-  // Language toggle (ES / EN)
-  let currentLang = localStorage.getItem("jg_lang") === "en" ? "en" : "es";
+  let currentLang = html.getAttribute("lang") === "en" ? "en" : "es";
   const langBtn = document.getElementById("langToggle");
+  const themeBtn = document.getElementById("themeToggle");
+  const themeMeta = document.getElementById("themeColorMeta");
+  const menuBtn = document.getElementById("menuToggle");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  function syncThemeLabel() {
+    const isDark = html.getAttribute("data-theme") !== "light";
+    if (themeBtn) {
+      const key = isDark ? "a11y.themeToLight" : "a11y.themeToDark";
+      themeBtn.setAttribute("aria-label", translations[currentLang][key]);
+    }
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isDark ? "#0b0f14" : "#f6f7f9");
+    }
+  }
 
   function applyLang(lang) {
     currentLang = lang;
     html.setAttribute("lang", lang);
     const dict = translations[lang];
+    document.title = dict["meta.title"];
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", dict["meta.desc"]);
+
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (dict[key]) el.textContent = dict[key];
     });
-    if (langBtn) langBtn.textContent = lang === "es" ? "EN" : "ES";
-    localStorage.setItem("jg_lang", lang);
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-aria");
+      if (dict[key]) el.setAttribute("aria-label", dict[key]);
+    });
+    if (langBtn) {
+      langBtn.textContent = lang === "es" ? "EN" : "ES";
+      langBtn.setAttribute("aria-label", lang === "es" ? dict["a11y.langToEn"] : dict["a11y.langToEs"]);
+    }
+    if (menuBtn) {
+      const open = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-label", open ? dict["a11y.menuClose"] : dict["a11y.menuOpen"]);
+    }
+    syncThemeLabel();
+    try { localStorage.setItem("jg_lang", lang); } catch {}
   }
 
   applyLang(currentLang);
+
   if (langBtn) {
-    langBtn.addEventListener("click", () => {
-      applyLang(currentLang === "es" ? "en" : "es");
+    langBtn.addEventListener("click", () => applyLang(currentLang === "es" ? "en" : "es"));
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      try { localStorage.setItem("jg_theme", next); } catch {}
+      syncThemeLabel();
     });
   }
 
-  // Mobile menu
-  const menuBtn = document.getElementById("menuToggle");
-  const mobileMenu = document.getElementById("mobileMenu");
+  // Mobile menu with Escape, outside click, and desktop resize reset
+  function setMenuOpen(open, restoreFocus = false) {
+    if (!menuBtn || !mobileMenu) return;
+    mobileMenu.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", translations[currentLang][open ? "a11y.menuClose" : "a11y.menuOpen"]);
+    if (restoreFocus) menuBtn.focus();
+  }
+
   if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener("click", () => {
-      const open = !mobileMenu.hidden;
-      mobileMenu.hidden = open;
-      menuBtn.setAttribute("aria-expanded", String(!open));
+    menuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setMenuOpen(mobileMenu.hidden);
     });
     mobileMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileMenu.hidden = true;
-        menuBtn.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !mobileMenu.hidden) setMenuOpen(false, true);
+    });
+    document.addEventListener("click", (e) => {
+      if (!mobileMenu.hidden && !mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
+    const mq = window.matchMedia("(min-width: 681px)");
+    mq.addEventListener("change", (ev) => {
+      if (ev.matches) setMenuOpen(false);
     });
   }
 
-  // Copy email with toast
+  // Showcase Tabs with keyboard support
+  const tabs = Array.from(document.querySelectorAll(".tab-btn"));
+  const panels = Array.from(document.querySelectorAll(".tab-panel"));
+  function activateTab(tab) {
+    const targetId = `panel-${tab.getAttribute("data-tab")}`;
+    tabs.forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
+    panels.forEach((p) => {
+      const active = p.id === targetId;
+      p.hidden = !active;
+      p.classList.toggle("active", active);
+    });
+  }
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => activateTab(tab));
+    tab.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const nextIdx = e.key === "ArrowRight" ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
+        activateTab(tabs[nextIdx]);
+        tabs[nextIdx].focus();
+      }
+    });
+  });
+
+  // Scroll-spy active nav link
+  const sectionIds = ["about", "projects", "stack", "contact"];
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a, .mobile-menu a'));
+  if ("IntersectionObserver" in window) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const href = `#${entry.target.id}`;
+            navLinks.forEach((a) => {
+              if (a.getAttribute("href") === href) a.setAttribute("aria-current", "location");
+              else a.removeAttribute("aria-current");
+            });
+          }
+        });
+      },
+      { rootMargin: "-25% 0px -60% 0px" }
+    );
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) spy.observe(el);
+    });
+  }
+
+  // Copy email with fallback and inline button confirmation
   const copyBtn = document.getElementById("copyEmailBtn");
+  const copyLabel = document.getElementById("copyEmailLabel");
   const toast = document.getElementById("toast");
   let toastTimer = null;
+  let btnTimer = null;
 
   function showToast(msg) {
     if (!toast) return;
     toast.textContent = msg;
     toast.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
   }
 
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
+      const email = "javiergarcialopez106@gmail.com";
+      let ok = false;
       try {
-        await navigator.clipboard.writeText("javiergarcialopez106@gmail.com");
-        showToast(translations[currentLang]["toast.copied"]);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+          ok = true;
+        } else {
+          ok = fallbackCopy(email);
+        }
       } catch {
-        showToast("javiergarcialopez106@gmail.com");
+        try { ok = fallbackCopy(email); } catch { ok = false; }
+      }
+      if (ok) {
+        showToast(translations[currentLang]["toast.copied"]);
+        if (copyLabel) {
+          copyLabel.textContent = translations[currentLang]["contact.copiedBtn"];
+          clearTimeout(btnTimer);
+          btnTimer = setTimeout(() => {
+            copyLabel.textContent = translations[currentLang]["contact.copy"];
+          }, 2200);
+        }
+      } else {
+        showToast(translations[currentLang]["toast.copyFail"]);
       }
     });
-  }
-
-  // Reveal on scroll
-  const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    reveals.forEach((el) => observer.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add("visible"));
   }
 })();
