@@ -203,6 +203,9 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   let currentLang = html.getAttribute("lang") === "en" ? "en" : "es";
+  let copyActive = false;
+  const copyBtn = document.getElementById("copyEmailBtn");
+  const copyLabel = document.getElementById("copyEmailLabel");
   const langBtn = document.getElementById("langToggle");
   const themeBtn = document.getElementById("themeToggle");
   const themeMeta = document.getElementById("themeColorMeta");
@@ -243,6 +246,9 @@
       const open = menuBtn.getAttribute("aria-expanded") === "true";
       menuBtn.setAttribute("aria-label", open ? dict["a11y.menuClose"] : dict["a11y.menuOpen"]);
     }
+    if (copyLabel && copyActive) {
+      copyLabel.textContent = dict["contact.copiedBtn"];
+    }
     syncThemeLabel();
     try { localStorage.setItem("jg_lang", lang); } catch {}
   }
@@ -258,7 +264,10 @@
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
       html.setAttribute("data-theme", next);
       try { localStorage.setItem("jg_theme", next); } catch {}
-      syncThemeLabel();
+      if (copyLabel && copyActive) {
+      copyLabel.textContent = dict["contact.copiedBtn"];
+    }
+    syncThemeLabel();
     });
   }
 
@@ -365,8 +374,6 @@
   updateActiveNav();
 
   // Copy email with fallback and inline button confirmation
-  const copyBtn = document.getElementById("copyEmailBtn");
-  const copyLabel = document.getElementById("copyEmailLabel");
   const toast = document.getElementById("toast");
   let toastTimer = null;
   let btnTimer = null;
@@ -409,9 +416,11 @@
       }
       if (ok) {
         if (copyLabel) {
+          copyActive = true;
           copyLabel.textContent = translations[currentLang]["contact.copiedBtn"];
           clearTimeout(btnTimer);
           btnTimer = setTimeout(() => {
+            copyActive = false;
             copyLabel.textContent = translations[currentLang]["contact.copy"];
           }, 2200);
         }
