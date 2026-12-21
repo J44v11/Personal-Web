@@ -126,6 +126,31 @@ a {
   border-bottom: 1px solid var(--border);
 }
 
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes scrollProgressGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .scroll-progress {
+    transform: none;
+    animation: scrollProgressGrow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
 .nav-inner {
   max-width: 1120px;
   margin: 0 auto;
@@ -402,6 +427,11 @@ main {
   width: 17px;
   height: 17px;
   flex-shrink: 0;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover .btn-icon {
+  transform: translate(2px, -2px);
 }
 
 .btn-primary {
@@ -445,15 +475,33 @@ main {
 }
 
 .showcase-tabs {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   padding: 6px;
   background: var(--surface-elevated);
   border-bottom: 1px solid var(--border);
+  --tab-index: 0;
+}
+
+.tab-indicator {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px - 8px) / 3);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  transform: translateX(calc(var(--tab-index) * (100% + 4px)));
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
 }
 
 .tab-btn {
+  position: relative;
+  z-index: 1;
   min-height: 40px;
   border: 0;
   border-radius: 10px;
@@ -463,7 +511,7 @@ main {
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+  transition: color 0.18s var(--ease-out);
 }
 
 .tab-btn:hover {
@@ -471,9 +519,7 @@ main {
 }
 
 .tab-btn.active {
-  background: var(--surface);
   color: var(--text);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
 }
 
 .showcase-body {
@@ -482,6 +528,21 @@ main {
 
 .tab-panel[hidden] {
   display: none;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-panel.active {
+  animation: panelIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .panel-head {
@@ -555,6 +616,11 @@ main {
 .panel-link svg {
   width: 15px;
   height: 15px;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel-link:hover svg {
+  transform: translate(2px, -2px);
 }
 
 /* Projects */
@@ -578,7 +644,7 @@ main {
 @media (hover: hover) {
   .project-card:hover {
     border-color: var(--border-strong);
-    transform: translateY(-2px);
+    box-shadow: var(--shadow);
   }
 }
 
@@ -671,6 +737,11 @@ main {
 .link-btn svg {
   width: 16px;
   height: 16px;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-btn:hover svg {
+  transform: translate(2px, -2px);
 }
 
 .card-detail-btn {
@@ -930,6 +1001,24 @@ html.vt-morph::view-transition-new(pd-tag) {
   height: 100%;
   border-radius: 999px;
   background: var(--accent);
+  transform-origin: left center;
+}
+
+.mock-surface.mock-ready .mock-bars i {
+  transform: scaleX(0);
+  transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mock-surface.mock-ready .mock-bars div:nth-child(2) i {
+  transition-delay: 70ms;
+}
+
+.mock-surface.mock-ready .mock-bars div:nth-child(3) i {
+  transition-delay: 140ms;
+}
+
+.mock-surface.mock-ready.in-view .mock-bars i {
+  transform: scaleX(1);
 }
 
 .mock-disclaimer {
@@ -1090,17 +1179,37 @@ html.vt-morph::view-transition-new(pd-tag) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .scroll-progress {
+    animation: none;
+  }
+
+  .tab-indicator {
+    transition-duration: 0.01ms;
+  }
+
+  .tab-panel.active {
+    animation: none;
+  }
+
+  .mock-surface.mock-ready .mock-bars i {
+    transform: scaleX(1);
+    transition: none;
   }
 
   .btn:hover,
-  .project-card:hover {
+  .btn:active,
+  .panel-link:hover svg,
+  .link-btn:hover svg,
+  .btn-primary:hover .btn-icon {
     transform: none;
+  }
+
+  /* Keep subtle opacity/color state transitions legible */
+  a,
+  button,
+  .project-card,
+  .toast {
+    transition-duration: 0.12s;
   }
 }
 

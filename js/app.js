@@ -693,11 +693,16 @@
     });
   }
 
-  // Showcase Tabs with keyboard support (roving tabindex + Home/End)
+  // Showcase Tabs with keyboard support (roving tabindex + Home/End + sliding pill)
+  const tabsWrap = document.querySelector(".showcase-tabs");
   const tabs = Array.from(document.querySelectorAll(".tab-btn"));
   const panels = Array.from(document.querySelectorAll(".tab-panel"));
   function activateTab(tab) {
     const targetId = `panel-${tab.getAttribute("data-tab")}`;
+    const activeIdx = tabs.indexOf(tab);
+    if (tabsWrap && activeIdx >= 0) {
+      tabsWrap.style.setProperty("--tab-index", String(activeIdx));
+    }
     tabs.forEach((t) => {
       const active = t === tab;
       t.classList.toggle("active", active);
@@ -726,9 +731,29 @@
     });
   });
 
-  // Scroll-spy active nav link (handles top hero & short bottom #contact)
+  // Scroll-spy active nav link + scroll-progress fallback
   const sectionIds = ["projects", "about", "stack", "contact"];
   const navLinks = Array.from(document.querySelectorAll(".nav-links a, .mobile-menu a"));
+  const needsScrollProgressFallback =
+    !(window.CSS && CSS.supports && CSS.supports("animation-timeline", "scroll()"));
+  const scrollBar = document.querySelector(".scroll-progress");
+
+  // One-shot category bar reveal on NexoCash mockup (stays visible by default if reduced-motion)
+  const mockSurface = document.querySelector(".mock-surface");
+  if (mockSurface && !prefersReducedMotion.matches && "IntersectionObserver" in window) {
+    mockSurface.classList.add("mock-ready");
+    const mockObs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          mockSurface.classList.add("in-view");
+          mockObs.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    mockObs.observe(mockSurface);
+  }
+
   function setActiveHref(href) {
     navLinks.forEach((a) => {
       if (href && a.getAttribute("href") === href) a.setAttribute("aria-current", "location");
@@ -739,11 +764,15 @@
   function updateActiveNav() {
     scrollTick = false;
     const y = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (needsScrollProgressFallback && scrollBar && maxScroll > 0) {
+      const ratio = Math.min(1, Math.max(0, y / maxScroll));
+      scrollBar.style.setProperty("--scroll-progress", ratio.toFixed(4));
+    }
     if (y < 140) {
       setActiveHref("");
       return;
     }
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     if (y >= maxScroll - 24) {
       setActiveHref("#contact");
       return;
