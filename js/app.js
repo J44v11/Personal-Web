@@ -210,6 +210,7 @@
 
   let currentLang = html.getAttribute("lang") === "en" ? "en" : "es";
   let copyActive = false;
+  let refreshOpenDialog = null;
   const copyBtn = document.getElementById("copyEmailBtn");
   const copyLabel = document.getElementById("copyEmailLabel");
   const langBtn = document.getElementById("langToggle");
@@ -257,7 +258,7 @@
     if (copyLabel && copyActive) {
       copyLabel.textContent = dict["contact.copiedBtn"];
     }
-    if (typeof refreshOpenDialog === "function") refreshOpenDialog();
+    if (refreshOpenDialog) refreshOpenDialog();
     syncThemeLabel();
     try { localStorage.setItem("jg_lang", lang); } catch {}
   }
@@ -533,11 +534,11 @@
     pdRepoNote.hidden = !item.privateRepo;
   }
 
-  function refreshOpenDialog() {
+  refreshOpenDialog = () => {
     if (projectDialog && projectDialog.open && activeProjectKey) {
       renderDialogContent(activeProjectKey);
     }
-  }
+  };
 
   function setCardTransitionNames(card, enabled) {
     if (!card) return;
