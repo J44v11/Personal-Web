@@ -1181,6 +1181,7 @@ html.vt-morph::view-transition-new(pd-tag) {
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress {
     animation: none;
+    transform: scaleX(var(--scroll-progress, 0));
   }
 
   .tab-indicator {

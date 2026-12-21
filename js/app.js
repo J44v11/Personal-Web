@@ -735,7 +735,8 @@
   const sectionIds = ["projects", "about", "stack", "contact"];
   const navLinks = Array.from(document.querySelectorAll(".nav-links a, .mobile-menu a"));
   const needsScrollProgressFallback =
-    !(window.CSS && CSS.supports && CSS.supports("animation-timeline", "scroll()"));
+    !(window.CSS && CSS.supports && CSS.supports("animation-timeline", "scroll()")) ||
+    prefersReducedMotion.matches;
   const scrollBar = document.querySelector(".scroll-progress");
 
   // One-shot category bar reveal on NexoCash mockup (stays visible by default if reduced-motion)
