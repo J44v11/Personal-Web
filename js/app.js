@@ -777,8 +777,12 @@
   function runCmd(idx) {
     const item = cmdItems[idx];
     if (!item || !cmdDialog) return;
+    if (cmdInput) cmdInput.blur();
     cmdDialog.close();
-    item.run();
+    setTimeout(() => {
+      if (document.activeElement === cmdOpenBtn) cmdOpenBtn.blur();
+      item.run();
+    }, 30);
   }
 
   function openCmdPalette() {
@@ -808,6 +812,7 @@
         highlightCmd(cmdActiveIdx - 1);
       } else if (e.key === "Enter") {
         e.preventDefault();
+        e.stopPropagation();
         runCmd(cmdActiveIdx);
       }
     });
