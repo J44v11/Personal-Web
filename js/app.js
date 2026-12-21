@@ -13,7 +13,12 @@
       "a11y.openClases": "Abrir Gestión de Clases en una pestaña nueva",
       "a11y.openAmigo": "Abrir Amigo Invisible en una pestaña nueva",
       "a11y.openCopiloto": "Abrir Copiloto 29N en una pestaña nueva",
-      "a11y.openWindhawk": "Explorar mods de Windhawk en GitHub en una pestaña nueva",
+      "a11y.openWindhawk": "Ver repositorios en GitHub en una pestaña nueva",
+      "a11y.stackNexo": "Tecnologías de NexoCash",
+      "a11y.stackClases": "Tecnologías de Gestión de Clases",
+      "a11y.stackAmigo": "Tecnologías de Amigo Invisible",
+      "a11y.stackCopiloto": "Tecnologías de Copiloto 29N",
+      "a11y.stackWindhawk": "Tecnologías de Windhawk",
       "a11y.langToEn": "Cambiar idioma a inglés",
       "a11y.langToEs": "Cambiar idioma a español",
       "a11y.themeToLight": "Cambiar a tema claro",
@@ -27,10 +32,11 @@
       "hero.role": "Desarrollador Full-Stack · Aplicaciones multiplataforma",
       "hero.desc": "Construyo aplicaciones completas pensadas para uso real: interfaces rápidas en Flutter y React conectadas a APIs seguras en Spring Boot y PostgreSQL, desplegadas en la nube.",
       "hero.ctaProjects": "Ver proyectos",
-      "hero.fact1Label": "Apps en producción",
+      "hero.fact1Label": "Proyectos publicados",
       "hero.fact2Label": "Especialidad",
       "hero.fact2Val": "Flutter · Spring Boot",
       "hero.fact3Label": "Programando desde",
+      "showcase.tabClases": "Clases",
       "showcase.nexoTitle": "Control mensual de gastos",
       "showcase.nexoDesc": "Conecta con tu banco en modo solo lectura, categoriza movimientos y gestiona suscripciones reales.",
       "showcase.specAuth": "Acceso",
@@ -39,6 +45,7 @@
       "showcase.openNexo": "Abrir nexocash.vercel.app",
       "showcase.clasesTitle": "Gestión de Clases",
       "showcase.clasesDesc": "Organiza alumnos, horarios y evolución académica con copias de seguridad cifradas.",
+      "showcase.clasesBackup": "Backup cifrado REST",
       "showcase.specFront": "Interfaz",
       "showcase.specBack": "API",
       "showcase.specData": "Copias",
@@ -48,7 +55,15 @@
       "showcase.whCpu": "CPU, RAM, GPU y red",
       "showcase.whAi": "Cuota Claude / AG",
       "showcase.whUi": "Topbar y auto-ocultado",
-      "showcase.openGithub": "Ver perfil en GitHub",
+      "showcase.openGithub": "Ver repositorios en GitHub",
+      "mock.header": "NexoCash · Resumen",
+      "mock.badge": "PSD2 Activo",
+      "mock.balance": "Balance",
+      "mock.savings": "Ahorro",
+      "mock.food": "Alimentación",
+      "mock.tech": "Tecnología",
+      "mock.transport": "Transporte",
+      "mock.disclaimer": "Vista ilustrativa · Datos de ejemplo",
       "projects.title": "Proyectos en producción",
       "projects.lead": "Aplicaciones reales diseñadas, programadas y desplegadas de principio a fin.",
       "projects.flagship": "Proyecto destacado · FinTech",
@@ -57,6 +72,7 @@
       "projects.privateRepo": "Código privado",
       "projects.clasesTitle": "Gestión de Clases",
       "projects.clases": "Organiza alumnos, horarios y evolución visual con copias de seguridad cifradas sincronizadas contra una API REST.",
+      "projects.amigoTitle": "Amigo Invisible",
       "projects.amigo": "Crea grupos, gestiona participantes y ejecuta sorteos privados de forma instantánea con interfaz en React y backend en Spring Boot.",
       "projects.copiloto": "Guía operativa interactiva 100 % offline diseñada como PWA para consultar protocolos y procedimientos en campo sin conexión.",
       "projects.windhawkTitle": "Mods para Windhawk",
@@ -95,7 +111,12 @@
       "a11y.openClases": "Open Class Manager in a new tab",
       "a11y.openAmigo": "Open Secret Santa app in a new tab",
       "a11y.openCopiloto": "Open Copiloto 29N in a new tab",
-      "a11y.openWindhawk": "Explore Windhawk mods on GitHub in a new tab",
+      "a11y.openWindhawk": "View repositories on GitHub in a new tab",
+      "a11y.stackNexo": "NexoCash technologies",
+      "a11y.stackClases": "Class Manager technologies",
+      "a11y.stackAmigo": "Secret Santa technologies",
+      "a11y.stackCopiloto": "Copiloto 29N technologies",
+      "a11y.stackWindhawk": "Windhawk technologies",
       "a11y.langToEn": "Switch language to English",
       "a11y.langToEs": "Switch language to Spanish",
       "a11y.themeToLight": "Switch to light theme",
@@ -109,10 +130,11 @@
       "hero.role": "Full-Stack Developer · Cross-platform applications",
       "hero.desc": "I build complete applications designed for real daily use: fast Flutter and React interfaces connected to secure Spring Boot and PostgreSQL APIs deployed in the cloud.",
       "hero.ctaProjects": "View projects",
-      "hero.fact1Label": "Apps in production",
+      "hero.fact1Label": "Published projects",
       "hero.fact2Label": "Core focus",
       "hero.fact2Val": "Flutter · Spring Boot",
       "hero.fact3Label": "Coding since",
+      "showcase.tabClases": "Classes",
       "showcase.nexoTitle": "Monthly expense tracker",
       "showcase.nexoDesc": "Connects read-only to your bank, auto-categorizes transactions, and tracks real subscriptions.",
       "showcase.specAuth": "Auth",
@@ -121,6 +143,7 @@
       "showcase.openNexo": "Open nexocash.vercel.app",
       "showcase.clasesTitle": "Class Manager",
       "showcase.clasesDesc": "Manage students, schedules, and visual progress with encrypted cloud backups.",
+      "showcase.clasesBackup": "Encrypted REST backup",
       "showcase.specFront": "Frontend",
       "showcase.specBack": "API",
       "showcase.specData": "Backups",
@@ -130,7 +153,15 @@
       "showcase.whCpu": "CPU, RAM, GPU & network",
       "showcase.whAi": "Claude / AG quota",
       "showcase.whUi": "Topbar & auto-hide",
-      "showcase.openGithub": "View GitHub profile",
+      "showcase.openGithub": "View GitHub repositories",
+      "mock.header": "NexoCash · Summary",
+      "mock.badge": "PSD2 Active",
+      "mock.balance": "Balance",
+      "mock.savings": "Savings",
+      "mock.food": "Groceries",
+      "mock.tech": "Tech",
+      "mock.transport": "Transport",
+      "mock.disclaimer": "Illustrative preview · Sample data",
       "projects.title": "Production projects",
       "projects.lead": "Real applications designed, engineered, and deployed end to end.",
       "projects.flagship": "Featured project · FinTech",
@@ -139,6 +170,7 @@
       "projects.privateRepo": "Private repository",
       "projects.clasesTitle": "Class Manager",
       "projects.clases": "Organize students, schedules, and visual charts with encrypted backups synced to a REST API.",
+      "projects.amigoTitle": "Secret Santa",
       "projects.amigo": "Create groups, manage participants, and run private Secret Santa draws with a React frontend and Spring Boot backend.",
       "projects.copiloto": "100% offline interactive operational guide built as a cross-platform PWA for fast field reference.",
       "projects.windhawkTitle": "Windhawk Mods",
@@ -205,7 +237,6 @@
       if (dict[key]) el.setAttribute("aria-label", dict[key]);
     });
     if (langBtn) {
-      langBtn.textContent = lang === "es" ? "EN" : "ES";
       langBtn.setAttribute("aria-label", lang === "es" ? dict["a11y.langToEn"] : dict["a11y.langToEs"]);
     }
     if (menuBtn) {
@@ -262,7 +293,7 @@
     });
   }
 
-  // Showcase Tabs with keyboard support
+  // Showcase Tabs with keyboard support (roving tabindex + Home/End)
   const tabs = Array.from(document.querySelectorAll(".tab-btn"));
   const panels = Array.from(document.querySelectorAll(".tab-panel"));
   function activateTab(tab) {
@@ -271,6 +302,7 @@
       const active = t === tab;
       t.classList.toggle("active", active);
       t.setAttribute("aria-selected", String(active));
+      t.setAttribute("tabindex", active ? "0" : "-1");
     });
     panels.forEach((p) => {
       const active = p.id === targetId;
@@ -281,38 +313,56 @@
   tabs.forEach((tab, idx) => {
     tab.addEventListener("click", () => activateTab(tab));
     tab.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      let nextIdx = -1;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = tabs.length - 1;
+      if (nextIdx !== -1) {
         e.preventDefault();
-        const nextIdx = e.key === "ArrowRight" ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
         activateTab(tabs[nextIdx]);
         tabs[nextIdx].focus();
       }
     });
   });
 
-  // Scroll-spy active nav link
-  const sectionIds = ["about", "projects", "stack", "contact"];
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a, .mobile-menu a'));
-  if ("IntersectionObserver" in window) {
-    const spy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const href = `#${entry.target.id}`;
-            navLinks.forEach((a) => {
-              if (a.getAttribute("href") === href) a.setAttribute("aria-current", "location");
-              else a.removeAttribute("aria-current");
-            });
-          }
-        });
-      },
-      { rootMargin: "-25% 0px -60% 0px" }
-    );
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) spy.observe(el);
+  // Scroll-spy active nav link (handles top hero & short bottom #contact)
+  const sectionIds = ["projects", "about", "stack", "contact"];
+  const navLinks = Array.from(document.querySelectorAll(".nav-links a, .mobile-menu a"));
+  function setActiveHref(href) {
+    navLinks.forEach((a) => {
+      if (href && a.getAttribute("href") === href) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
     });
   }
+  let scrollTick = false;
+  function updateActiveNav() {
+    scrollTick = false;
+    const y = window.scrollY;
+    if (y < 140) {
+      setActiveHref("");
+      return;
+    }
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (y >= maxScroll - 24) {
+      setActiveHref("#contact");
+      return;
+    }
+    let activeId = "";
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop - 160 <= y) activeId = id;
+    }
+    setActiveHref(activeId ? `#${activeId}` : "");
+  }
+  window.addEventListener("scroll", () => {
+    if (!scrollTick) {
+      scrollTick = true;
+      window.requestAnimationFrame(updateActiveNav);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", updateActiveNav, { passive: true });
+  updateActiveNav();
 
   // Copy email with fallback and inline button confirmation
   const copyBtn = document.getElementById("copyEmailBtn");
@@ -343,7 +393,9 @@
 
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
-      const email = "javiergarcialopez106@gmail.com";
+      const emailEl = document.querySelector(".contact-email");
+      const email = emailEl ? emailEl.textContent.trim() : "";
+      if (!email) return;
       let ok = false;
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -356,7 +408,6 @@
         try { ok = fallbackCopy(email); } catch { ok = false; }
       }
       if (ok) {
-        showToast(translations[currentLang]["toast.copied"]);
         if (copyLabel) {
           copyLabel.textContent = translations[currentLang]["contact.copiedBtn"];
           clearTimeout(btnTimer);

@@ -16,7 +16,6 @@
   <script>
     (function () {
       var h = document.documentElement;
-      h.classList.add('js-ready');
       try {
         var t = localStorage.getItem('jg_theme');
         if (t === 'light' || t === 'dark') {
@@ -47,14 +46,14 @@
       </a>
 
       <nav class="nav-links" aria-label="Navegación principal" data-i18n-aria="a11y.nav">
-        <a href="#about" data-i18n="nav.about">Enfoque</a>
         <a href="#projects" data-i18n="nav.projects">Proyectos</a>
+        <a href="#about" data-i18n="nav.about">Enfoque</a>
         <a href="#stack" data-i18n="nav.stack">Tecnologías</a>
         <a href="#contact" data-i18n="nav.contact">Contacto</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="icon-btn lang-btn" id="langToggle" aria-label="Cambiar idioma a inglés" title="ES / EN">EN</button>
+        <button type="button" class="icon-btn lang-btn" id="langToggle" aria-label="Cambiar idioma a inglés" title="ES / EN"><span class="lang-es">ES</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-en">EN</span></button>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="Cambiar a tema claro" title="Cambiar tema">
           <svg aria-hidden="true" class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg aria-hidden="true" class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -67,8 +66,8 @@
     </div>
 
     <div class="mobile-menu" id="mobileMenu" hidden>
-      <a href="#about" data-i18n="nav.about">Enfoque</a>
       <a href="#projects" data-i18n="nav.projects">Proyectos</a>
+      <a href="#about" data-i18n="nav.about">Enfoque</a>
       <a href="#stack" data-i18n="nav.stack">Tecnologías</a>
       <a href="#contact" data-i18n="nav.contact">Contacto</a>
     </div>
@@ -94,7 +93,7 @@
           </div>
           <dl class="hero-facts">
             <div>
-              <dt data-i18n="hero.fact1Label">Apps en producción</dt>
+              <dt data-i18n="hero.fact1Label">Proyectos publicados</dt>
               <dd class="tabular">4 web + 4 mods</dd>
             </div>
             <div>
@@ -110,9 +109,9 @@
 
         <aside class="showcase-panel" aria-label="Vista rápida de arquitectura de proyectos" data-i18n-aria="a11y.showcase">
           <div class="showcase-tabs" role="tablist" aria-label="Proyectos en vista rápida" data-i18n-aria="a11y.showcaseTabs">
-            <button type="button" role="tab" class="tab-btn active" aria-selected="true" aria-controls="panel-nexocash" id="tab-nexocash" data-tab="nexocash">NexoCash</button>
-            <button type="button" role="tab" class="tab-btn" aria-selected="false" aria-controls="panel-clases" id="tab-clases" data-tab="clases">Clases</button>
-            <button type="button" role="tab" class="tab-btn" aria-selected="false" aria-controls="panel-windhawk" id="tab-windhawk" data-tab="windhawk">Windhawk</button>
+            <button type="button" role="tab" class="tab-btn active" aria-selected="true" aria-controls="panel-nexocash" id="tab-nexocash" data-tab="nexocash" tabindex="0">NexoCash</button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" aria-controls="panel-clases" id="tab-clases" data-tab="clases" tabindex="-1" data-i18n="showcase.tabClases">Clases</button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" aria-controls="panel-windhawk" id="tab-windhawk" data-tab="windhawk" tabindex="-1">Windhawk</button>
           </div>
 
           <div class="showcase-body">
@@ -143,7 +142,7 @@
               <ul class="panel-specs">
                 <li><span data-i18n="showcase.specFront">Interfaz</span><span>Flutter Web · fl_chart</span></li>
                 <li><span data-i18n="showcase.specBack">API</span><span>Spring Boot · Docker</span></li>
-                <li><span data-i18n="showcase.specData">Copias</span><span>Backup cifrado REST</span></li>
+                <li><span data-i18n="showcase.specData">Copias</span><span data-i18n="showcase.clasesBackup">Backup cifrado REST</span></li>
               </ul>
               <a href="https://gestionclasesapp.vercel.app" target="_blank" rel="noopener noreferrer" class="panel-link">
                 <span data-i18n="showcase.openClases">Abrir gestionclasesapp.vercel.app</span>
@@ -163,8 +162,8 @@
                 <li><span>AI Usage</span><span data-i18n="showcase.whAi">Cuota Claude / AG</span></li>
                 <li><span>Spotify &amp; Taskbar</span><span data-i18n="showcase.whUi">Topbar y auto-ocultado</span></li>
               </ul>
-              <a href="https://github.com/J44v11" target="_blank" rel="noopener noreferrer" class="panel-link">
-                <span data-i18n="showcase.openGithub">Ver perfil en GitHub</span>
+              <a href="https://github.com/J44v11?tab=repositories" target="_blank" rel="noopener noreferrer" class="panel-link">
+                <span data-i18n="showcase.openGithub">Ver repositorios en GitHub</span>
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
                 <span class="sr-only" data-i18n="a11y.newTab">(abre en una pestaña nueva)</span>
               </a>
@@ -191,7 +190,7 @@
             <p data-i18n="projects.nexocash">
               Control mensual de gastos personales con sincronización bancaria real (ING vía Enable Banking), autocategorización inteligente de movimientos, seguimiento de suscripciones, presupuestos, devoluciones netas, Face ID y 2FA.
             </p>
-            <ul class="project-stack" aria-label="Tecnologías de NexoCash">
+            <ul class="project-stack" aria-label="Tecnologías de NexoCash" data-i18n-aria="a11y.stackNexo">
               <li>Flutter Web</li><li>Spring Boot 4</li><li>PostgreSQL (Neon)</li><li>WebAuthn</li><li>PSD2</li>
             </ul>
             <div class="project-actions">
@@ -205,18 +204,19 @@
           <div class="project-visual" aria-hidden="true">
             <div class="mock-surface">
               <div class="mock-row">
-                <span class="mock-label">NexoCash · Resumen</span>
-                <span class="mock-badge">PSD2 Activo</span>
+                <span class="mock-label" data-i18n="mock.header">NexoCash · Resumen</span>
+                <span class="mock-badge" data-i18n="mock.badge">PSD2 Activo</span>
               </div>
               <div class="mock-kpis">
-                <div class="mock-kpi"><span>Balance</span><strong>+204,90 €</strong></div>
-                <div class="mock-kpi"><span>Ahorro</span><strong>12,2 %</strong></div>
+                <div class="mock-kpi"><span data-i18n="mock.balance">Balance</span><strong>+204,90 €</strong></div>
+                <div class="mock-kpi"><span data-i18n="mock.savings">Ahorro</span><strong>12,2 %</strong></div>
               </div>
               <div class="mock-bars">
-                <div><span>Alimentación</span><i style="width: 68%"></i></div>
-                <div><span>Tecnología</span><i style="width: 46%"></i></div>
-                <div><span>Transporte</span><i style="width: 28%"></i></div>
+                <div><span data-i18n="mock.food">Alimentación</span><b class="mock-track"><i style="width: 68%"></i></b></div>
+                <div><span data-i18n="mock.tech">Tecnología</span><b class="mock-track"><i style="width: 46%"></i></b></div>
+                <div><span data-i18n="mock.transport">Transporte</span><b class="mock-track"><i style="width: 28%"></i></b></div>
               </div>
+              <p class="mock-disclaimer" data-i18n="mock.disclaimer">Vista ilustrativa · Datos de ejemplo</p>
             </div>
           </div>
         </article>
@@ -229,7 +229,7 @@
           <p data-i18n="projects.clases">
             Organiza alumnos, horarios y evolución visual con copias de seguridad cifradas sincronizadas contra una API REST.
           </p>
-          <ul class="project-stack" aria-label="Tecnologías de Gestión de Clases">
+          <ul class="project-stack" aria-label="Tecnologías de Gestión de Clases" data-i18n-aria="a11y.stackClases">
             <li>Flutter</li><li>Spring Boot</li><li>Docker</li><li>fl_chart</li>
           </ul>
           <div class="project-actions">
@@ -244,11 +244,11 @@
           <div class="project-meta">
             <span class="project-tag">Full-Stack · Social</span>
           </div>
-          <h3>Amigo Invisible</h3>
+          <h3 data-i18n="projects.amigoTitle">Amigo Invisible</h3>
           <p data-i18n="projects.amigo">
             Crea grupos, gestiona participantes y ejecuta sorteos privados de forma instantánea con interfaz en React y backend en Spring Boot.
           </p>
-          <ul class="project-stack" aria-label="Tecnologías de Amigo Invisible">
+          <ul class="project-stack" aria-label="Tecnologías de Amigo Invisible" data-i18n-aria="a11y.stackAmigo">
             <li>React 19</li><li>TypeScript</li><li>Tailwind</li><li>Spring Boot</li>
           </ul>
           <div class="project-actions">
@@ -267,7 +267,7 @@
           <p data-i18n="projects.copiloto">
             Guía operativa interactiva 100 % offline diseñada como PWA para consultar protocolos y procedimientos en campo sin conexión.
           </p>
-          <ul class="project-stack" aria-label="Tecnologías de Copiloto 29N">
+          <ul class="project-stack" aria-label="Tecnologías de Copiloto 29N" data-i18n-aria="a11y.stackCopiloto">
             <li>Flutter Web</li><li>PWA Offline</li><li>Vercel</li>
           </ul>
           <div class="project-actions">
@@ -286,11 +286,11 @@
           <p data-i18n="projects.windhawk">
             Utilidades nativas para la barra de tareas de Windows: monitor de hardware/red y temperaturas, cuotas de IA, ocultación inteligente y topbar de Spotify.
           </p>
-          <ul class="project-stack" aria-label="Tecnologías de Windhawk">
+          <ul class="project-stack" aria-label="Tecnologías de Windhawk" data-i18n-aria="a11y.stackWindhawk">
             <li>C++</li><li>Win32 API</li><li>Python</li><li>PowerShell</li>
           </ul>
           <div class="project-actions">
-            <a href="https://github.com/J44v11" target="_blank" rel="noopener noreferrer" class="link-btn" aria-label="Explorar mods de Windhawk en GitHub en una pestaña nueva" data-i18n-aria="a11y.openWindhawk">
+            <a href="https://github.com/J44v11?tab=repositories" target="_blank" rel="noopener noreferrer" class="link-btn" aria-label="Ver repositorios en GitHub en una pestaña nueva" data-i18n-aria="a11y.openWindhawk">
               <span data-i18n="projects.viewGithub">Ver en GitHub</span>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
@@ -339,15 +339,15 @@
       <div class="stack-rows">
         <div class="stack-row">
           <h3 data-i18n="stack.core">Núcleo diario</h3>
-          <p>Java 21 · Spring Boot · Flutter / Dart · React 19 · TypeScript · PostgreSQL</p>
+          <p><strong>Java 21</strong> · <strong>Spring Boot</strong> · <strong>Flutter / Dart</strong> · React 19 · TypeScript · PostgreSQL</p>
         </div>
         <div class="stack-row">
           <h3 data-i18n="stack.secondary">Web y sistemas</h3>
-          <p>JavaScript · HTML5 · CSS3 · Tailwind CSS · Vite · Python · C++ · Win32 API</p>
+          <p><strong>JavaScript</strong> · HTML5 · CSS3 · Tailwind CSS · Vite · Python · <strong>C++</strong> · Win32 API</p>
         </div>
         <div class="stack-row">
           <h3 data-i18n="stack.infra">Datos y despliegue</h3>
-          <p>Docker · Neon · Flyway · Vercel · Render · Git &amp; GitHub · WebAuthn · PSD2</p>
+          <p><strong>Docker</strong> · <strong>Vercel</strong> · <strong>Render</strong> · Neon · Flyway · Git &amp; GitHub · WebAuthn · PSD2</p>
         </div>
       </div>
     </section>
@@ -360,7 +360,7 @@
           <p class="contact-desc" data-i18n="contact.desc">
             Escríbeme directamente por correo o revisa mis proyectos públicos en GitHub.
           </p>
-          <p class="contact-email">javiergarcialopez106@gmail.com</p>
+          <a class="contact-email" href="mailto:javiergarcialopez106@gmail.com">javiergarcialopez106@gmail.com</a>
         </div>
         <div class="contact-actions">
           <a href="mailto:javiergarcialopez106@gmail.com" class="btn btn-primary" data-i18n="contact.send">Enviar correo</a>
