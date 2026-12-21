@@ -469,7 +469,6 @@ main {
   padding: 6px;
   background: var(--surface-elevated);
   border-bottom: 1px solid var(--border);
-  --tab-index: 0;
 }
 
 .tab-indicator {
@@ -481,7 +480,7 @@ main {
   border-radius: 10px;
   background: var(--surface);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
-  transform: translateX(calc(var(--tab-index) * (100% + 4px)));
+  transform: translateX(0);
   transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }

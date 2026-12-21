@@ -694,14 +694,14 @@
   }
 
   // Showcase Tabs with keyboard support (roving tabindex + Home/End + sliding pill)
-  const tabsWrap = document.querySelector(".showcase-tabs");
+  const tabIndicator = document.querySelector(".tab-indicator");
   const tabs = Array.from(document.querySelectorAll(".tab-btn"));
   const panels = Array.from(document.querySelectorAll(".tab-panel"));
   function activateTab(tab) {
     const targetId = `panel-${tab.getAttribute("data-tab")}`;
     const activeIdx = tabs.indexOf(tab);
-    if (tabsWrap && activeIdx >= 0) {
-      tabsWrap.style.setProperty("--tab-index", String(activeIdx));
+    if (tabIndicator && activeIdx >= 0) {
+      tabIndicator.style.transform = `translateX(calc(${activeIdx} * (100% + 4px)))`;
     }
     tabs.forEach((t) => {
       const active = t === tab;
