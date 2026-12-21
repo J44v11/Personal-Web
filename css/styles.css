@@ -943,23 +943,7 @@ main {
     display: none;
   }
 
-  .lang-btn {
-  gap: 2px;
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
-}
-
-.lang-sep {
-  opacity: 0.45;
-}
-
-[lang="es"] .lang-en,
-[lang="en"] .lang-es {
-  opacity: 0.48;
-  font-weight: 500;
-}
-
-.menu-btn {
+  .menu-btn {
     display: inline-flex;
   }
 

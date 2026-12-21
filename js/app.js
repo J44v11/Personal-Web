@@ -216,7 +216,9 @@
     const isDark = html.getAttribute("data-theme") !== "light";
     if (themeBtn) {
       const key = isDark ? "a11y.themeToLight" : "a11y.themeToDark";
-      themeBtn.setAttribute("aria-label", translations[currentLang][key]);
+      const label = translations[currentLang][key];
+      themeBtn.setAttribute("aria-label", label);
+      themeBtn.setAttribute("title", label);
     }
     if (themeMeta) {
       themeMeta.setAttribute("content", isDark ? "#0b0f14" : "#f6f7f9");
@@ -264,10 +266,7 @@
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
       html.setAttribute("data-theme", next);
       try { localStorage.setItem("jg_theme", next); } catch {}
-      if (copyLabel && copyActive) {
-      copyLabel.textContent = dict["contact.copiedBtn"];
-    }
-    syncThemeLabel();
+      syncThemeLabel();
     });
   }
 
@@ -375,6 +374,7 @@
 
   // Copy email with fallback and inline button confirmation
   const toast = document.getElementById("toast");
+  const copyStatus = document.getElementById("copyStatus");
   let toastTimer = null;
   let btnTimer = null;
 
@@ -415,6 +415,10 @@
         try { ok = fallbackCopy(email); } catch { ok = false; }
       }
       if (ok) {
+        if (copyStatus) {
+          copyStatus.textContent = "";
+          copyStatus.textContent = translations[currentLang]["toast.copied"];
+        }
         if (copyLabel) {
           copyActive = true;
           copyLabel.textContent = translations[currentLang]["contact.copiedBtn"];
