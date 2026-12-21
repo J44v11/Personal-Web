@@ -138,19 +138,6 @@ a {
   pointer-events: none;
 }
 
-@supports (animation-timeline: scroll()) {
-  @keyframes scrollProgressGrow {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
-  }
-
-  .scroll-progress {
-    transform: none;
-    animation: scrollProgressGrow linear both;
-    animation-timeline: scroll(root block);
-  }
-}
-
 .nav-inner {
   max-width: 1120px;
   margin: 0 auto;

@@ -731,12 +731,9 @@
     });
   });
 
-  // Scroll-spy active nav link + scroll-progress fallback
+  // Scroll-spy active nav link + GPU scroll-progress hairline
   const sectionIds = ["projects", "about", "stack", "contact"];
   const navLinks = Array.from(document.querySelectorAll(".nav-links a, .mobile-menu a"));
-  const needsScrollProgressFallback =
-    !(window.CSS && CSS.supports && CSS.supports("animation-timeline", "scroll()")) ||
-    prefersReducedMotion.matches;
   const scrollBar = document.querySelector(".scroll-progress");
 
   // One-shot category bar reveal on NexoCash mockup (stays visible by default if reduced-motion)
@@ -766,7 +763,7 @@
     scrollTick = false;
     const y = window.scrollY;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    if (needsScrollProgressFallback && scrollBar && maxScroll > 0) {
+    if (scrollBar && maxScroll > 0) {
       const ratio = Math.min(1, Math.max(0, y / maxScroll));
       scrollBar.style.setProperty("--scroll-progress", ratio.toFixed(4));
     }
