@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg: #0b0f14;
   --surface: #121820;
   --surface-elevated: #171f2a;
@@ -16,6 +17,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   --bg: #f6f7f9;
   --surface: #ffffff;
   --surface-elevated: #eef2f5;
@@ -40,6 +42,10 @@
   html {
     scroll-behavior: smooth;
   }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 ::selection {
@@ -569,9 +575,11 @@ main {
   transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 
-.project-card:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .project-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
 }
 
 .project-featured {
@@ -638,7 +646,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 6px 16px;
 }
 
 .repo-note {
@@ -709,6 +717,8 @@ main {
   box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.6);
   max-height: calc(100dvh - 36px);
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 .pd-header {
