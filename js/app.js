@@ -31,6 +31,18 @@
       "a11y.menuOpen": "Abrir menú",
       "a11y.menuClose": "Cerrar menú",
       "a11y.closeDialog": "Cerrar detalles del proyecto",
+      "a11y.openCmd": "Abrir paleta de comandos",
+      "a11y.cmdPalette": "Paleta de comandos",
+      "a11y.closeCmd": "Cerrar paleta de comandos",
+      "cmd.placeholder": "Buscar proyecto, acción o sección...",
+      "cmd.hintNav": "↑↓ navegar · Enter ejecutar · Esc cerrar",
+      "cmd.empty": "Sin resultados",
+      "cmd.gProject": "Proyecto",
+      "cmd.gDetail": "Detalles",
+      "cmd.gAction": "Acción",
+      "cmd.gNav": "Sección",
+      "cmd.toggleTheme": "Cambiar tema (Claro / Oscuro)",
+      "cmd.toggleLang": "Cambiar idioma (ES / EN)",
       "dialog.highlights": "Características clave",
       "projects.details": "Ver detalles",
       "nav.about": "Enfoque",
@@ -138,6 +150,18 @@
       "a11y.menuOpen": "Open menu",
       "a11y.menuClose": "Close menu",
       "a11y.closeDialog": "Close project details",
+      "a11y.openCmd": "Open command palette",
+      "a11y.cmdPalette": "Command palette",
+      "a11y.closeCmd": "Close command palette",
+      "cmd.placeholder": "Search project, action, or section...",
+      "cmd.hintNav": "↑↓ navigate · Enter run · Esc close",
+      "cmd.empty": "No matches",
+      "cmd.gProject": "Project",
+      "cmd.gDetail": "Details",
+      "cmd.gAction": "Action",
+      "cmd.gNav": "Section",
+      "cmd.toggleTheme": "Toggle theme (Light / Dark)",
+      "cmd.toggleLang": "Switch language (ES / EN)",
       "dialog.highlights": "Key features",
       "projects.details": "View details",
       "nav.about": "Approach",
@@ -259,6 +283,10 @@
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
       const key = el.getAttribute("data-i18n-aria");
       if (dict[key]) el.setAttribute("aria-label", dict[key]);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (dict[key]) el.setAttribute("placeholder", dict[key]);
     });
     if (langBtn) {
       langBtn.setAttribute("aria-label", lang === "es" ? dict["a11y.langToEn"] : dict["a11y.langToEs"]);
@@ -661,6 +689,142 @@
       if (e.target === projectDialog) closeProjectDialog();
     });
   }
+
+  // Spotlight glow on project cards + gentle 3D tilt on featured mockup
+  const canHoverFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (canHoverFine && !prefersReducedMotion.matches) {
+    document.querySelectorAll(".project-card").forEach((card) => {
+      const mock = card.querySelector(".mock-surface");
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        card.style.setProperty("--mx", `${x.toFixed(1)}px`);
+        card.style.setProperty("--my", `${y.toFixed(1)}px`);
+        if (mock) {
+          const rx = ((y / r.height) - 0.5) * -5;
+          const ry = ((x / r.width) - 0.5) * 6;
+          mock.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        }
+      }, { passive: true });
+      if (mock) {
+        card.addEventListener("pointerleave", () => {
+          mock.style.transform = "";
+        });
+      }
+    });
+  }
+
+  // Command Palette (Ctrl+K / Cmd+K)
+  const cmdDialog = document.getElementById("cmdDialog");
+  const cmdOpenBtn = document.getElementById("cmdOpenBtn");
+  const cmdCloseBtn = document.getElementById("cmdClose");
+  const cmdInput = document.getElementById("cmdInput");
+  const cmdList = document.getElementById("cmdList");
+  let cmdItems = [];
+  let cmdActiveIdx = 0;
+
+  function buildCommands() {
+    const d = translations[currentLang];
+    const isEs = currentLang === "es";
+    return [
+      { label: d["showcase.openNexo"], group: d["cmd.gProject"], kw: "nexocash fintech gastos", run: () => window.open("https://nexocash.vercel.app", "_blank", "noopener") },
+      { label: d["showcase.openClases"], group: d["cmd.gProject"], kw: "clases edtech flutter", run: () => window.open("https://gestionclasesapp.vercel.app", "_blank", "noopener") },
+      { label: isEs ? "Abrir Amigo Invisible" : "Open Secret Santa", group: d["cmd.gProject"], kw: "amigo invisible secret santa react", run: () => window.open("https://amigo-invisible-front.vercel.app", "_blank", "noopener") },
+      { label: isEs ? "Abrir Copiloto 29N" : "Open Copiloto 29N", group: d["cmd.gProject"], kw: "copiloto 29n pwa offline", run: () => window.open("https://copiloto-29n-mesa-8b-ahz8.vercel.app", "_blank", "noopener") },
+      { label: d["showcase.openGithub"], group: d["cmd.gProject"], kw: "github windhawk repos", run: () => window.open("https://github.com/J44v11?tab=repositories", "_blank", "noopener") },
+      { label: d["a11y.detailsNexo"], group: d["cmd.gDetail"], kw: "nexocash detalles", run: () => openProjectDialog("nexocash", cmdOpenBtn) },
+      { label: d["a11y.detailsClases"], group: d["cmd.gDetail"], kw: "clases detalles", run: () => openProjectDialog("clases", cmdOpenBtn) },
+      { label: d["a11y.detailsWindhawk"], group: d["cmd.gDetail"], kw: "windhawk detalles", run: () => openProjectDialog("windhawk", cmdOpenBtn) },
+      { label: d["cmd.toggleTheme"], group: d["cmd.gAction"], kw: "tema theme dark light oscuro claro", run: () => themeBtn && themeBtn.click() },
+      { label: d["cmd.toggleLang"], group: d["cmd.gAction"], kw: "idioma language spanish english es en", run: () => langBtn && langBtn.click() },
+      { label: d["contact.copy"], group: d["cmd.gAction"], kw: "correo email copiar copy", run: () => copyBtn && copyBtn.click() },
+      { label: d["nav.projects"], group: d["cmd.gNav"], kw: "proyectos projects", run: () => { location.hash = "#projects"; } },
+      { label: d["nav.about"], group: d["cmd.gNav"], kw: "enfoque approach", run: () => { location.hash = "#about"; } },
+      { label: d["nav.stack"], group: d["cmd.gNav"], kw: "tecnologias stack", run: () => { location.hash = "#stack"; } },
+      { label: d["nav.contact"], group: d["cmd.gNav"], kw: "contacto contact", run: () => { location.hash = "#contact"; } }
+    ];
+  }
+
+  function renderCmdList(query) {
+    if (!cmdList) return;
+    const q = (query || "").trim().toLowerCase();
+    const all = buildCommands();
+    cmdItems = q
+      ? all.filter((item) => `${item.label} ${item.group} ${item.kw}`.toLowerCase().includes(q))
+      : all;
+    cmdActiveIdx = 0;
+    if (!cmdItems.length) {
+      cmdList.innerHTML = `<li class="cmd-empty">${translations[currentLang]["cmd.empty"]}</li>`;
+      return;
+    }
+    cmdList.innerHTML = cmdItems
+      .map(
+        (item, idx) =>
+          `<li><button type="button" class="cmd-item" role="option" aria-selected="${idx === 0}" data-cmd-idx="${idx}"><span>${item.label}</span><span class="cmd-item-group">${item.group}</span></button></li>`
+      )
+      .join("");
+  }
+
+  function highlightCmd(idx) {
+    if (!cmdList || !cmdItems.length) return;
+    cmdActiveIdx = (idx + cmdItems.length) % cmdItems.length;
+    const btns = cmdList.querySelectorAll(".cmd-item");
+    btns.forEach((b, i) => b.setAttribute("aria-selected", String(i === cmdActiveIdx)));
+    if (btns[cmdActiveIdx]) btns[cmdActiveIdx].scrollIntoView({ block: "nearest" });
+  }
+
+  function runCmd(idx) {
+    const item = cmdItems[idx];
+    if (!item || !cmdDialog) return;
+    cmdDialog.close();
+    item.run();
+  }
+
+  function openCmdPalette() {
+    if (!cmdDialog) return;
+    if (projectDialog && projectDialog.open) projectDialog.close();
+    if (cmdInput) cmdInput.value = "";
+    renderCmdList("");
+    cmdDialog.showModal();
+    if (cmdInput) cmdInput.focus();
+  }
+
+  if (cmdOpenBtn) cmdOpenBtn.addEventListener("click", openCmdPalette);
+  if (cmdCloseBtn && cmdDialog) cmdCloseBtn.addEventListener("click", () => cmdDialog.close());
+  if (cmdDialog) {
+    cmdDialog.addEventListener("click", (e) => {
+      if (e.target === cmdDialog) cmdDialog.close();
+    });
+  }
+  if (cmdInput) {
+    cmdInput.addEventListener("input", () => renderCmdList(cmdInput.value));
+    cmdInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        highlightCmd(cmdActiveIdx + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        highlightCmd(cmdActiveIdx - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        runCmd(cmdActiveIdx);
+      }
+    });
+  }
+  if (cmdList) {
+    cmdList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cmd-idx]");
+      if (btn) runCmd(Number(btn.getAttribute("data-cmd-idx")));
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdDialog && cmdDialog.open) cmdDialog.close();
+      else openCmdPalette();
+    }
+  });
 
   // Mobile menu with Escape, outside click, and desktop resize reset
   function setMenuOpen(open, restoreFocus = false) {
