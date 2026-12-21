@@ -86,7 +86,7 @@
           <h1>Javier García<span class="accent-dot" aria-hidden="true">.</span></h1>
           <p class="hero-role" data-i18n="hero.role">Desarrollador Full-Stack · Aplicaciones multiplataforma</p>
           <p class="hero-desc" data-i18n="hero.desc">
-            Construyo aplicaciones completas pensadas para uso real: interfaces rápidas en Flutter y React conectadas a APIs seguras en Spring Boot y PostgreSQL, desplegadas en la nube.
+            Diseño y despliego aplicaciones completas en producción: interfaces en Flutter y React conectadas a APIs en Spring Boot y PostgreSQL.
           </p>
           <div class="hero-cta">
             <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">Ver proyectos</a>
@@ -99,7 +99,7 @@
           <dl class="hero-facts">
             <div>
               <dt data-i18n="hero.fact1Label">Proyectos publicados</dt>
-              <dd class="tabular">4 web + 4 mods</dd>
+              <dd class="tabular" data-i18n="hero.fact1Val">4 apps web · 4 mods</dd>
             </div>
             <div>
               <dt data-i18n="hero.fact2Label">Especialidad</dt>
@@ -132,7 +132,7 @@
                 <li><span data-i18n="showcase.specInfra">Infraestructura</span><span>Vercel · Render · Neon</span></li>
               </ul>
               <a href="https://nexocash.vercel.app" target="_blank" rel="noopener noreferrer" class="panel-link">
-                <span data-i18n="showcase.openNexo">Abrir nexocash.vercel.app</span>
+                <span data-i18n="showcase.openNexo">Abrir NexoCash</span>
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
                 <span class="sr-only" data-i18n="a11y.newTab">(abre en una pestaña nueva)</span>
               </a>
@@ -147,10 +147,10 @@
               <ul class="panel-specs">
                 <li><span data-i18n="showcase.specFront">Interfaz</span><span>Flutter Web · fl_chart</span></li>
                 <li><span data-i18n="showcase.specBack">API</span><span>Spring Boot · Docker</span></li>
-                <li><span data-i18n="showcase.specData">Copias</span><span data-i18n="showcase.clasesBackup">Backup cifrado REST</span></li>
+                <li><span data-i18n="showcase.specData">Copias</span><span data-i18n="showcase.clasesBackup">Copias cifradas vía API</span></li>
               </ul>
               <a href="https://gestionclasesapp.vercel.app" target="_blank" rel="noopener noreferrer" class="panel-link">
-                <span data-i18n="showcase.openClases">Abrir gestionclasesapp.vercel.app</span>
+                <span data-i18n="showcase.openClases">Abrir Gestión de Clases</span>
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
                 <span class="sr-only" data-i18n="a11y.newTab">(abre en una pestaña nueva)</span>
               </a>
@@ -164,7 +164,7 @@
               <p class="panel-summary" data-i18n="showcase.whDesc">Cuatro utilidades nativas ligeras escritas en C++ integradas directamente en el shell de Windows.</p>
               <ul class="panel-specs">
                 <li><span>PC Monitor</span><span data-i18n="showcase.whCpu">CPU, RAM, GPU y red</span></li>
-                <li><span>AI Usage</span><span data-i18n="showcase.whAi">Cuota Claude / AG</span></li>
+                <li><span>AI Usage</span><span data-i18n="showcase.whAi">Cuota de Claude y Antigravity</span></li>
                 <li><span>Spotify &amp; Taskbar</span><span data-i18n="showcase.whUi">Topbar y auto-ocultado</span></li>
               </ul>
               <a href="https://github.com/J44v11?tab=repositories" target="_blank" rel="noopener noreferrer" class="panel-link">
@@ -182,7 +182,7 @@
     <section class="section" id="projects">
       <div class="section-header">
         <h2 data-i18n="projects.title">Proyectos en producción</h2>
-        <p class="section-lead" data-i18n="projects.lead">Aplicaciones reales diseñadas, programadas y desplegadas de principio a fin.</p>
+        <p class="section-lead" data-i18n="projects.lead">Pulsa cualquier tarjeta para ver su arquitectura y detalles, o abre la app directamente.</p>
       </div>
 
       <div class="projects-grid">
@@ -203,7 +203,7 @@
                 <span data-i18n="projects.openApp">Abrir app</span>
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><path d="M7 17 17 7M7 7h10v10"/></svg>
               </a>
-              <button type="button" class="link-btn card-detail-btn" data-open-project="nexocash" data-i18n="projects.details">Ver detalles</button>
+              <button type="button" class="link-btn card-detail-btn" data-open-project="nexocash" aria-label="Ver detalles de NexoCash" data-i18n-aria="a11y.detailsNexo" data-i18n="projects.details">Ver detalles</button>
               <span class="repo-note" data-i18n="projects.privateRepo">Código privado</span>
             </div>
           </div>
@@ -243,7 +243,7 @@
               <span data-i18n="projects.openApp">Abrir app</span>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
-            <button type="button" class="link-btn card-detail-btn" data-open-project="clases" data-i18n="projects.details">Ver detalles</button>
+            <button type="button" class="link-btn card-detail-btn" data-open-project="clases" aria-label="Ver detalles de Gestión de Clases" data-i18n-aria="a11y.detailsClases" data-i18n="projects.details">Ver detalles</button>
             <span class="repo-note" data-i18n="projects.privateRepo">Código privado</span>
           </div>
         </article>
@@ -264,7 +264,7 @@
               <span data-i18n="projects.openApp">Abrir app</span>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
-            <button type="button" class="link-btn card-detail-btn" data-open-project="amigo" data-i18n="projects.details">Ver detalles</button>
+            <button type="button" class="link-btn card-detail-btn" data-open-project="amigo" aria-label="Ver detalles de Amigo Invisible" data-i18n-aria="a11y.detailsAmigo" data-i18n="projects.details">Ver detalles</button>
             <span class="repo-note" data-i18n="projects.privateRepo">Código privado</span>
           </div>
         </article>
@@ -285,7 +285,7 @@
               <span data-i18n="projects.openApp">Abrir app</span>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
-            <button type="button" class="link-btn card-detail-btn" data-open-project="copiloto" data-i18n="projects.details">Ver detalles</button>
+            <button type="button" class="link-btn card-detail-btn" data-open-project="copiloto" aria-label="Ver detalles de Copiloto 29N" data-i18n-aria="a11y.detailsCopiloto" data-i18n="projects.details">Ver detalles</button>
             <span class="repo-note" data-i18n="projects.privateRepo">Código privado</span>
           </div>
         </article>
@@ -306,7 +306,7 @@
               <span data-i18n="projects.viewGithub">Ver en GitHub</span>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
-            <button type="button" class="link-btn card-detail-btn" data-open-project="windhawk" data-i18n="projects.details">Ver detalles</button>
+            <button type="button" class="link-btn card-detail-btn" data-open-project="windhawk" aria-label="Ver detalles de Mods para Windhawk" data-i18n-aria="a11y.detailsWindhawk" data-i18n="projects.details">Ver detalles</button>
           </div>
         </article>
       </div>
