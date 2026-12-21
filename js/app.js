@@ -723,6 +723,7 @@
   const cmdList = document.getElementById("cmdList");
   let cmdItems = [];
   let cmdActiveIdx = 0;
+  let lastCmdCloseAt = 0;
 
   function buildCommands() {
     const d = translations[currentLang];
@@ -774,19 +775,25 @@
     if (btns[cmdActiveIdx]) btns[cmdActiveIdx].scrollIntoView({ block: "nearest" });
   }
 
+  function closeCmdPalette() {
+    if (!cmdDialog || !cmdDialog.open) return;
+    lastCmdCloseAt = Date.now();
+    if (cmdInput) cmdInput.blur();
+    cmdDialog.close();
+  }
+
   function runCmd(idx) {
     const item = cmdItems[idx];
     if (!item || !cmdDialog) return;
-    if (cmdInput) cmdInput.blur();
-    cmdDialog.close();
-    setTimeout(() => {
-      if (document.activeElement === cmdOpenBtn) cmdOpenBtn.blur();
-      item.run();
-    }, 30);
+    closeCmdPalette();
+    setTimeout(() => item.run(), 30);
   }
 
   function openCmdPalette() {
-    if (!cmdDialog) return;
+    if (!cmdDialog || Date.now() - lastCmdCloseAt < 250) return;
+    if (document.activeElement && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
     if (projectDialog && projectDialog.open) projectDialog.close();
     if (cmdInput) cmdInput.value = "";
     renderCmdList("");
@@ -795,10 +802,10 @@
   }
 
   if (cmdOpenBtn) cmdOpenBtn.addEventListener("click", openCmdPalette);
-  if (cmdCloseBtn && cmdDialog) cmdCloseBtn.addEventListener("click", () => cmdDialog.close());
+  if (cmdCloseBtn && cmdDialog) cmdCloseBtn.addEventListener("click", closeCmdPalette);
   if (cmdDialog) {
     cmdDialog.addEventListener("click", (e) => {
-      if (e.target === cmdDialog) cmdDialog.close();
+      if (e.target === cmdDialog) closeCmdPalette();
     });
   }
   if (cmdInput) {
