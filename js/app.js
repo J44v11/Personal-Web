@@ -25,6 +25,9 @@
       "a11y.themeToDark": "Cambiar a tema oscuro",
       "a11y.menuOpen": "Abrir menú",
       "a11y.menuClose": "Cerrar menú",
+      "a11y.closeDialog": "Cerrar detalles del proyecto",
+      "dialog.highlights": "Características clave",
+      "projects.details": "Ver detalles",
       "nav.about": "Enfoque",
       "nav.projects": "Proyectos",
       "nav.stack": "Tecnologías",
@@ -123,6 +126,9 @@
       "a11y.themeToDark": "Switch to dark theme",
       "a11y.menuOpen": "Open menu",
       "a11y.menuClose": "Close menu",
+      "a11y.closeDialog": "Close project details",
+      "dialog.highlights": "Key features",
+      "projects.details": "View details",
       "nav.about": "Approach",
       "nav.projects": "Projects",
       "nav.stack": "Tech Stack",
@@ -251,6 +257,7 @@
     if (copyLabel && copyActive) {
       copyLabel.textContent = dict["contact.copiedBtn"];
     }
+    if (typeof refreshOpenDialog === "function") refreshOpenDialog();
     syncThemeLabel();
     try { localStorage.setItem("jg_lang", lang); } catch {}
   }
@@ -261,12 +268,384 @@
     langBtn.addEventListener("click", () => applyLang(currentLang === "es" ? "en" : "es"));
   }
 
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
+    themeBtn.addEventListener("click", (e) => {
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      html.setAttribute("data-theme", next);
-      try { localStorage.setItem("jg_theme", next); } catch {}
-      syncThemeLabel();
+      const applyTheme = () => {
+        html.setAttribute("data-theme", next);
+        try { localStorage.setItem("jg_theme", next); } catch {}
+        syncThemeLabel();
+      };
+      if (!document.startViewTransition || prefersReducedMotion.matches || html.classList.contains("vt-morph")) {
+        applyTheme();
+        return;
+      }
+      const rect = themeBtn.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top + rect.height / 2;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+      html.classList.add("vt-theme");
+      const transition = document.startViewTransition(applyTheme);
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`
+            ]
+          },
+          {
+            duration: 500,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)"
+          }
+        );
+      }).catch(() => {});
+      transition.finished.finally(() => {
+        html.classList.remove("vt-theme");
+      });
+    });
+  }
+
+  // Project detail morph via View Transitions API
+  const projectDetails = {
+    nexocash: {
+      url: "https://nexocash.vercel.app",
+      stack: ["Flutter Web", "Spring Boot 4", "PostgreSQL (Neon)", "WebAuthn", "PSD2"],
+      privateRepo: true,
+      es: {
+        tag: "Proyecto destacado · FinTech",
+        title: "NexoCash",
+        desc: "Aplicación personal para controlar gastos mensuales con conexión bancaria real en solo lectura (ING vía Enable Banking), autocategorización inteligente, presupuestos, seguimiento de suscripciones y cálculo neto de devoluciones.",
+        cta: "Abrir NexoCash",
+        highlights: [
+          "Sincronización bancaria PSD2 en solo lectura y registro manual de movimientos pendientes.",
+          "Seguridad reforzada con Passkeys (Face ID / WebAuthn), 2FA (TOTP + correo) y recuperación de cuenta.",
+          "Contabilidad de devoluciones netas por categoría, gráficos mensuales y vista cronológica o agrupada."
+        ],
+        arch: [
+          ["Frontend", "Flutter Web en Vercel"],
+          ["Backend", "Java 21 · Spring Boot 4 en Render"],
+          ["Base de datos", "PostgreSQL (Neon) + Flyway"]
+        ]
+      },
+      en: {
+        tag: "Featured project · FinTech",
+        title: "NexoCash",
+        desc: "Personal monthly expense tracker featuring read-only live bank sync (ING via Enable Banking), smart auto-categorization, budgets, subscription tracking, and net refund accounting.",
+        cta: "Open NexoCash",
+        highlights: [
+          "Read-only PSD2 banking sync plus manual pending-hold tracking.",
+          "Hardened auth with Passkeys (Face ID / WebAuthn), 2FA (TOTP + email), and password recovery.",
+          "Net refund accounting per category, monthly analytics, and chronological or grouped views."
+        ],
+        arch: [
+          ["Frontend", "Flutter Web on Vercel"],
+          ["Backend", "Java 21 · Spring Boot 4 on Render"],
+          ["Database", "PostgreSQL (Neon) + Flyway"]
+        ]
+      }
+    },
+    clases: {
+      url: "https://gestionclasesapp.vercel.app",
+      stack: ["Flutter", "Spring Boot", "Docker", "fl_chart"],
+      privateRepo: true,
+      es: {
+        tag: "Full-Stack · EdTech",
+        title: "Gestión de Clases",
+        desc: "Herramienta multiplataforma para organizar alumnos, horarios y progreso académico con gráficas interactivas y copias de seguridad cifradas sincronizadas contra API REST.",
+        cta: "Abrir Gestión de Clases",
+        highlights: [
+          "Gestión integral de alumnos, asistencia, sesiones y horarios.",
+          "Evolución visual mediante gráficas dinámicas con fl_chart.",
+          "Respaldos cifrados sincronizados contra backend REST contenerizado."
+        ],
+        arch: [
+          ["Frontend", "Flutter Web en Vercel"],
+          ["Backend", "Spring Boot + Docker"],
+          ["Datos", "Backups cifrados REST"]
+        ]
+      },
+      en: {
+        tag: "Full-Stack · EdTech",
+        title: "Class Manager",
+        desc: "Cross-platform tool to organize students, schedules, and academic progress with interactive charts and encrypted backups synced to a REST API.",
+        cta: "Open Class Manager",
+        highlights: [
+          "Complete student, session, attendance, and schedule management.",
+          "Visual progress tracking powered by fl_chart.",
+          "Encrypted backups synced with a containerized REST backend."
+        ],
+        arch: [
+          ["Frontend", "Flutter Web on Vercel"],
+          ["Backend", "Spring Boot + Docker"],
+          ["Data", "Encrypted REST backups"]
+        ]
+      }
+    },
+    amigo: {
+      url: "https://amigo-invisible-front.vercel.app",
+      stack: ["React 19", "TypeScript", "Tailwind", "Spring Boot"],
+      privateRepo: true,
+      es: {
+        tag: "Full-Stack · Social",
+        title: "Amigo Invisible",
+        desc: "Aplicación web rápida para crear grupos, añadir participantes y ejecutar sorteos privados al instante con validaciones limpias.",
+        cta: "Abrir Amigo Invisible",
+        highlights: [
+          "Creación rápida de grupos y gestión de participantes desde cualquier dispositivo.",
+          "Algoritmo de sorteo privado con envío y visualización limpia.",
+          "Interfaz ligera en React 19 + TypeScript respaldada por Spring Boot."
+        ],
+        arch: [
+          ["Frontend", "React 19 · TypeScript · Tailwind"],
+          ["Backend", "Spring Boot REST API"],
+          ["Despliegue", "Vercel + Render"]
+        ]
+      },
+      en: {
+        tag: "Full-Stack · Social",
+        title: "Secret Santa",
+        desc: "Fast web app to create groups, manage participants, and run instant private Secret Santa draws with clean validation.",
+        cta: "Open Secret Santa",
+        highlights: [
+          "Fast group creation and participant management on any screen.",
+          "Private draw algorithm with clean assignment display.",
+          "Lightweight React 19 + TypeScript UI backed by Spring Boot."
+        ],
+        arch: [
+          ["Frontend", "React 19 · TypeScript · Tailwind"],
+          ["Backend", "Spring Boot REST API"],
+          ["Hosting", "Vercel + Render"]
+        ]
+      }
+    },
+    copiloto: {
+      url: "https://copiloto-29n-mesa-8b-ahz8.vercel.app",
+      stack: ["Flutter Web", "PWA Offline", "Vercel"],
+      privateRepo: true,
+      es: {
+        tag: "PWA · Offline",
+        title: "Copiloto 29N",
+        desc: "Guía operativa interactiva diseñada como PWA instalable 100 % offline para consultar protocolos y procedimientos en campo sin cobertura.",
+        cta: "Abrir Copiloto 29N",
+        highlights: [
+          "Funciona íntegramente sin conexión tras la primera carga.",
+          "Navegación rápida pensada para uso en móvil y tablet en campo.",
+          "Instalable en pantalla de inicio como aplicación nativa."
+        ],
+        arch: [
+          ["Cliente", "Flutter Web PWA"],
+          ["Modo", "100 % Offline / Sin backend"],
+          ["Despliegue", "Vercel"]
+        ]
+      },
+      en: {
+        tag: "PWA · Offline",
+        title: "Copiloto 29N",
+        desc: "Interactive operational guide built as a 100% offline installable PWA for fast protocol lookup in the field without connectivity.",
+        cta: "Open Copiloto 29N",
+        highlights: [
+          "Runs completely offline after the initial load.",
+          "Streamlined mobile and tablet navigation built for field use.",
+          "Installable to the home screen like a native app."
+        ],
+        arch: [
+          ["Client", "Flutter Web PWA"],
+          ["Mode", "100% Offline / Zero backend"],
+          ["Hosting", "Vercel"]
+        ]
+      }
+    },
+    windhawk: {
+      url: "https://github.com/J44v11?tab=repositories",
+      stack: ["C++", "Win32 API", "Python", "PowerShell"],
+      privateRepo: false,
+      es: {
+        tag: "Windows · C++",
+        title: "Mods para Windhawk",
+        desc: "Cuatro utilidades nativas ligeras integradas directamente en el shell y la barra de tareas de Windows sin penalizar el rendimiento.",
+        cta: "Ver repositorios en GitHub",
+        highlights: [
+          "PC Monitor: telemetría de CPU, RAM, GPU, red y temperaturas en tiempo real.",
+          "AI Usage: control rápido de cuotas de Claude y Antigravity.",
+          "Spotify Topbar y Taskbar Auto-hide: control multimedia y ocultación inteligente."
+        ],
+        arch: [
+          ["Lenguaje", "C++ nativo + Win32 API"],
+          ["Automatización", "Python · PowerShell"],
+          ["Plataforma", "Windows 11 / Windhawk"]
+        ]
+      },
+      en: {
+        tag: "Windows · C++",
+        title: "Windhawk Mods",
+        desc: "Four lightweight native utilities integrated directly into the Windows taskbar and shell with minimal overhead.",
+        cta: "View GitHub repositories",
+        highlights: [
+          "PC Monitor: real-time CPU, RAM, GPU, network, and temperature telemetry.",
+          "AI Usage: quick monitoring for Claude and Antigravity quotas.",
+          "Spotify Topbar & Taskbar Auto-hide: media controls and smart hiding."
+        ],
+        arch: [
+          ["Language", "Native C++ + Win32 API"],
+          ["Scripting", "Python · PowerShell"],
+          ["Platform", "Windows 11 / Windhawk"]
+        ]
+      }
+    }
+  };
+
+  const projectDialog = document.getElementById("projectDialog");
+  const pdClose = document.getElementById("pdClose");
+  const pdTag = document.getElementById("pdTag");
+  const pdTitle = document.getElementById("pdTitle");
+  const pdDesc = document.getElementById("pdDesc");
+  const pdHighlights = document.getElementById("pdHighlights");
+  const pdArch = document.getElementById("pdArch");
+  const pdStack = document.getElementById("pdStack");
+  const pdPrimaryLink = document.getElementById("pdPrimaryLink");
+  const pdPrimaryLabel = document.getElementById("pdPrimaryLabel");
+  const pdRepoNote = document.getElementById("pdRepoNote");
+  const pdSurface = projectDialog ? projectDialog.querySelector(".pd-surface") : null;
+
+  let activeProjectKey = null;
+  let lastTriggerEl = null;
+
+  function renderDialogContent(key) {
+    const item = projectDetails[key];
+    if (!item || !projectDialog) return;
+    const copy = item[currentLang];
+    pdTag.textContent = copy.tag;
+    pdTitle.textContent = copy.title;
+    pdDesc.textContent = copy.desc;
+    pdHighlights.innerHTML = copy.highlights.map((h) => `<li>${h}</li>`).join("");
+    pdArch.innerHTML = copy.arch.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+    pdStack.innerHTML = item.stack.map((s) => `<li>${s}</li>`).join("");
+    pdPrimaryLink.setAttribute("href", item.url);
+    pdPrimaryLabel.textContent = copy.cta;
+    pdRepoNote.textContent = item.privateRepo ? translations[currentLang]["projects.privateRepo"] : "";
+    pdRepoNote.hidden = !item.privateRepo;
+  }
+
+  function refreshOpenDialog() {
+    if (projectDialog && projectDialog.open && activeProjectKey) {
+      renderDialogContent(activeProjectKey);
+    }
+  }
+
+  function setCardTransitionNames(card, enabled) {
+    if (!card) return;
+    const map = [
+      [card, "pd-card"],
+      [card.querySelector(".project-tag"), "pd-tag"],
+      [card.querySelector("h3"), "pd-title"],
+      [card.querySelector("p"), "pd-desc"],
+      [card.querySelector(".project-stack"), "pd-stack"]
+    ];
+    map.forEach(([el, name]) => {
+      if (el) el.style.viewTransitionName = enabled ? name : "";
+    });
+  }
+
+  function setDialogTransitionNames(enabled) {
+    const map = [
+      [pdSurface, "pd-card"],
+      [pdTag, "pd-tag"],
+      [pdTitle, "pd-title"],
+      [pdDesc, "pd-desc"],
+      [pdStack, "pd-stack"]
+    ];
+    map.forEach(([el, name]) => {
+      if (el) el.style.viewTransitionName = enabled ? name : "";
+    });
+  }
+
+  function openProjectDialog(key, triggerEl) {
+    if (!projectDialog || !projectDetails[key]) return;
+    const card = document.querySelector(`.project-card[data-project="${key}"]`);
+    activeProjectKey = key;
+    lastTriggerEl = triggerEl || card;
+
+    if (!document.startViewTransition || prefersReducedMotion.matches) {
+      renderDialogContent(key);
+      projectDialog.showModal();
+      return;
+    }
+
+    html.classList.add("vt-morph");
+    setCardTransitionNames(card, true);
+    const transition = document.startViewTransition(() => {
+      setCardTransitionNames(card, false);
+      renderDialogContent(key);
+      setDialogTransitionNames(true);
+      projectDialog.showModal();
+    });
+    transition.finished.finally(() => {
+      setDialogTransitionNames(false);
+      html.classList.remove("vt-morph");
+    });
+  }
+
+  function closeProjectDialog() {
+    if (!projectDialog || !projectDialog.open) return;
+    const card = activeProjectKey
+      ? document.querySelector(`.project-card[data-project="${activeProjectKey}"]`)
+      : null;
+
+    if (!document.startViewTransition || prefersReducedMotion.matches || !card) {
+      projectDialog.close();
+      if (lastTriggerEl) lastTriggerEl.focus();
+      activeProjectKey = null;
+      return;
+    }
+
+    html.classList.add("vt-morph");
+    setDialogTransitionNames(true);
+    const transition = document.startViewTransition(() => {
+      setDialogTransitionNames(false);
+      projectDialog.close();
+      setCardTransitionNames(card, true);
+    });
+    transition.finished.finally(() => {
+      setCardTransitionNames(card, false);
+      html.classList.remove("vt-morph");
+      if (lastTriggerEl) lastTriggerEl.focus();
+      activeProjectKey = null;
+    });
+  }
+
+  document.querySelectorAll("[data-open-project]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openProjectDialog(btn.getAttribute("data-open-project"), btn);
+    });
+  });
+
+  document.querySelectorAll(".project-card[data-project]").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      const key = card.getAttribute("data-project");
+      const btn = card.querySelector("[data-open-project]");
+      openProjectDialog(key, btn || card);
+    });
+  });
+
+  if (pdClose) {
+    pdClose.addEventListener("click", closeProjectDialog);
+  }
+  if (projectDialog) {
+    projectDialog.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      closeProjectDialog();
+    });
+    projectDialog.addEventListener("click", (e) => {
+      if (e.target === projectDialog) closeProjectDialog();
     });
   }
 

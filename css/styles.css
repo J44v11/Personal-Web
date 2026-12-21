@@ -565,6 +565,7 @@ main {
   padding: 26px;
   display: flex;
   flex-direction: column;
+  cursor: pointer;
   transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 
@@ -662,6 +663,175 @@ main {
 .link-btn svg {
   width: 16px;
   height: 16px;
+}
+
+.card-detail-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.18s var(--ease-out);
+}
+
+.card-detail-btn:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* Project Detail Dialog (Overdrive: View Transitions morph) */
+.project-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  max-width: min(680px, calc(100vw - 24px));
+  width: 100%;
+  overflow: visible;
+}
+
+.project-dialog::backdrop {
+  background: rgba(5, 8, 12, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+[data-theme="light"] .project-dialog::backdrop {
+  background: rgba(16, 22, 29, 0.42);
+}
+
+.pd-surface {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.6);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+}
+
+.pd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pd-close {
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.pd-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.pd-desc {
+  margin: 0 0 22px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.62;
+}
+
+.pd-subtitle {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.pd-highlights {
+  margin: 0 0 22px;
+  padding-left: 18px;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  display: grid;
+  gap: 7px;
+}
+
+.pd-highlights li::marker {
+  color: var(--accent);
+}
+
+.pd-arch {
+  margin: 0 0 22px;
+  border-top: 1px solid var(--border);
+  display: grid;
+}
+
+.pd-arch > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.pd-arch dt {
+  color: var(--text-muted);
+}
+
+.pd-arch dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+  text-align: right;
+}
+
+.pd-stack {
+  margin-bottom: 24px;
+}
+
+.pd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+/* View Transitions API: morph + circular theme ripple */
+::view-transition-group(root) {
+  animation-duration: 0.34s;
+  animation-timing-function: var(--ease-out);
+}
+
+html.vt-theme::view-transition-old(root),
+html.vt-theme::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.vt-theme::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.vt-theme::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.vt-morph::view-transition-group(pd-card),
+html.vt-morph::view-transition-group(pd-title),
+html.vt-morph::view-transition-group(pd-tag),
+html.vt-morph::view-transition-group(pd-desc),
+html.vt-morph::view-transition-group(pd-stack) {
+  animation-duration: 0.36s;
+  animation-timing-function: var(--ease-out);
+}
+
+html.vt-morph::view-transition-old(pd-title),
+html.vt-morph::view-transition-new(pd-title),
+html.vt-morph::view-transition-old(pd-tag),
+html.vt-morph::view-transition-new(pd-tag) {
+  height: 100%;
+  width: auto;
 }
 
 /* Mockup visual inside featured NexoCash card */
@@ -979,6 +1149,14 @@ main {
   .project-card,
   .contact-card {
     padding: 22px;
+  }
+
+  .pd-surface {
+    padding: 20px;
+  }
+
+  .pd-actions .btn {
+    width: 100%;
   }
 
   .hero-cta .btn,
