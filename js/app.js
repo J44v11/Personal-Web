@@ -9,7 +9,6 @@
       "a11y.showcase": "Vista rápida de arquitectura de proyectos",
       "a11y.showcaseTabs": "Proyectos en vista rápida",
       "a11y.newTab": "(abre en una pestaña nueva)",
-      "a11y.openNexo": "Abrir aplicación NexoCash en una pestaña nueva",
       "a11y.openClases": "Abrir Gestión de Clases en una pestaña nueva",
       "a11y.openAmigo": "Abrir Amigo Invisible en una pestaña nueva",
       "a11y.openCopiloto": "Abrir Copiloto 29N en una pestaña nueva",
@@ -63,7 +62,6 @@
       "showcase.specAuth": "Acceso",
       "showcase.specSync": "Sincronización",
       "showcase.specInfra": "Infraestructura",
-      "showcase.openNexo": "Abrir NexoCash",
       "showcase.clasesTitle": "Gestión de Clases",
       "showcase.clasesDesc": "Organiza alumnos, horarios y evolución académica con copias de seguridad cifradas.",
       "showcase.clasesBackup": "Copias cifradas vía API",
@@ -128,7 +126,6 @@
       "a11y.showcase": "Quick preview of project architecture",
       "a11y.showcaseTabs": "Featured projects preview",
       "a11y.newTab": "(opens in a new tab)",
-      "a11y.openNexo": "Open NexoCash app in a new tab",
       "a11y.openClases": "Open Class Manager in a new tab",
       "a11y.openAmigo": "Open Secret Santa app in a new tab",
       "a11y.openCopiloto": "Open Copiloto 29N in a new tab",
@@ -182,7 +179,6 @@
       "showcase.specAuth": "Auth",
       "showcase.specSync": "Bank Sync",
       "showcase.specInfra": "Infrastructure",
-      "showcase.openNexo": "Open NexoCash",
       "showcase.clasesTitle": "Class Manager",
       "showcase.clasesDesc": "Manage students, schedules, and visual progress with encrypted cloud backups.",
       "showcase.clasesBackup": "Encrypted API backups",
@@ -356,14 +352,12 @@
   // Project detail morph via View Transitions API
   const projectDetails = {
     nexocash: {
-      url: "https://nexocash.vercel.app",
       stack: ["Flutter Web", "Spring Boot 4", "PostgreSQL (Neon)", "WebAuthn", "PSD2"],
       privateRepo: true,
       es: {
         tag: "Proyecto destacado · FinTech",
         title: "NexoCash",
         desc: "Aplicación personal para controlar gastos mensuales con conexión bancaria real en solo lectura (ING vía Enable Banking), autocategorización inteligente, presupuestos, seguimiento de suscripciones y cálculo neto de devoluciones.",
-        cta: "Abrir NexoCash",
         highlights: [
           "Sincronización bancaria PSD2 en solo lectura y registro manual de movimientos pendientes.",
           "Seguridad reforzada con Passkeys (Face ID / WebAuthn), 2FA (TOTP + correo) y recuperación de cuenta.",
@@ -379,7 +373,6 @@
         tag: "Featured project · FinTech",
         title: "NexoCash",
         desc: "Personal monthly expense tracker featuring read-only live bank sync (ING via Enable Banking), smart auto-categorization, budgets, subscription tracking, and net refund accounting.",
-        cta: "Open NexoCash",
         highlights: [
           "Read-only PSD2 banking sync plus manual pending-hold tracking.",
           "Hardened auth with Passkeys (Face ID / WebAuthn), 2FA (TOTP + email), and password recovery.",
@@ -568,8 +561,10 @@
     pdHighlights.innerHTML = copy.highlights.map((h) => `<li>${h}</li>`).join("");
     pdArch.innerHTML = copy.arch.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
     pdStack.innerHTML = item.stack.map((s) => `<li>${s}</li>`).join("");
-    pdPrimaryLink.setAttribute("href", item.url);
-    pdPrimaryLabel.textContent = copy.cta;
+    // Sin dirección no hay botón: el proyecto se cuenta, pero no se abre.
+    pdPrimaryLink.hidden = !item.url;
+    pdPrimaryLink.setAttribute("href", item.url || "#");
+    pdPrimaryLabel.textContent = copy.cta || "";
     pdRepoNote.textContent = item.privateRepo ? translations[currentLang]["projects.privateRepo"] : "";
     pdRepoNote.hidden = !item.privateRepo;
   }
@@ -729,7 +724,7 @@
     const d = translations[currentLang];
     const isEs = currentLang === "es";
     return [
-      { label: d["showcase.openNexo"], group: d["cmd.gProject"], kw: "nexocash fintech gastos", run: () => window.open("https://nexocash.vercel.app", "_blank", "noopener") },
+      { label: d["a11y.detailsNexo"], group: d["cmd.gProject"], kw: "nexocash fintech gastos", run: () => openProjectDialog("nexocash") },
       { label: d["showcase.openClases"], group: d["cmd.gProject"], kw: "clases edtech flutter", run: () => window.open("https://gestionclasesapp.vercel.app", "_blank", "noopener") },
       { label: isEs ? "Abrir Amigo Invisible" : "Open Secret Santa", group: d["cmd.gProject"], kw: "amigo invisible secret santa react", run: () => window.open("https://amigo-invisible-front.vercel.app", "_blank", "noopener") },
       { label: isEs ? "Abrir Copiloto 29N" : "Open Copiloto 29N", group: d["cmd.gProject"], kw: "copiloto 29n pwa offline", run: () => window.open("https://copiloto-29n-mesa-8b-ahz8.vercel.app", "_blank", "noopener") },
