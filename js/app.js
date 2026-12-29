@@ -9,7 +9,6 @@
       "a11y.showcase": "Vista rápida de arquitectura de proyectos",
       "a11y.showcaseTabs": "Proyectos en vista rápida",
       "a11y.newTab": "(abre en una pestaña nueva)",
-      "a11y.openClases": "Abrir Gestión de Clases en una pestaña nueva",
       "a11y.openAmigo": "Abrir Amigo Invisible en una pestaña nueva",
       "a11y.openCopiloto": "Abrir Copiloto 29N en una pestaña nueva",
       "a11y.openWindhawk": "Ver repositorios en GitHub en una pestaña nueva",
@@ -68,7 +67,6 @@
       "showcase.specFront": "Interfaz",
       "showcase.specBack": "API",
       "showcase.specData": "Copias",
-      "showcase.openClases": "Abrir Gestión de Clases",
       "showcase.whTitle": "Mods de barra de tareas",
       "showcase.whDesc": "Cuatro utilidades nativas ligeras escritas en C++ integradas directamente en el shell de Windows.",
       "showcase.whCpu": "CPU, RAM, GPU y red",
@@ -126,7 +124,6 @@
       "a11y.showcase": "Quick preview of project architecture",
       "a11y.showcaseTabs": "Featured projects preview",
       "a11y.newTab": "(opens in a new tab)",
-      "a11y.openClases": "Open Class Manager in a new tab",
       "a11y.openAmigo": "Open Secret Santa app in a new tab",
       "a11y.openCopiloto": "Open Copiloto 29N in a new tab",
       "a11y.openWindhawk": "View repositories on GitHub in a new tab",
@@ -185,7 +182,6 @@
       "showcase.specFront": "Frontend",
       "showcase.specBack": "API",
       "showcase.specData": "Backups",
-      "showcase.openClases": "Open Class Manager",
       "showcase.whTitle": "Taskbar mods",
       "showcase.whDesc": "Four lightweight native C++ utilities integrated directly into the Windows shell.",
       "showcase.whCpu": "CPU, RAM, GPU & network",
@@ -386,14 +382,12 @@
       }
     },
     clases: {
-      url: "https://gestionclasesapp.vercel.app",
       stack: ["Flutter", "Spring Boot", "Docker", "fl_chart"],
       privateRepo: true,
       es: {
         tag: "Full-Stack · EdTech",
         title: "Gestión de Clases",
         desc: "Herramienta multiplataforma para organizar alumnos, horarios y progreso académico con gráficas interactivas y copias de seguridad cifradas sincronizadas contra API REST.",
-        cta: "Abrir Gestión de Clases",
         highlights: [
           "Gestión integral de alumnos, asistencia, sesiones y horarios.",
           "Evolución visual mediante gráficas dinámicas con fl_chart.",
@@ -409,7 +403,6 @@
         tag: "Full-Stack · EdTech",
         title: "Class Manager",
         desc: "Cross-platform tool to organize students, schedules, and academic progress with interactive charts and encrypted backups synced to a REST API.",
-        cta: "Open Class Manager",
         highlights: [
           "Complete student, session, attendance, and schedule management.",
           "Visual progress tracking powered by fl_chart.",
@@ -725,7 +718,7 @@
     const isEs = currentLang === "es";
     return [
       { label: d["a11y.detailsNexo"], group: d["cmd.gProject"], kw: "nexocash fintech gastos", run: () => openProjectDialog("nexocash") },
-      { label: d["showcase.openClases"], group: d["cmd.gProject"], kw: "clases edtech flutter", run: () => window.open("https://gestionclasesapp.vercel.app", "_blank", "noopener") },
+      { label: d["a11y.detailsClases"], group: d["cmd.gProject"], kw: "clases edtech flutter", run: () => openProjectDialog("clases") },
       { label: isEs ? "Abrir Amigo Invisible" : "Open Secret Santa", group: d["cmd.gProject"], kw: "amigo invisible secret santa react", run: () => window.open("https://amigo-invisible-front.vercel.app", "_blank", "noopener") },
       { label: isEs ? "Abrir Copiloto 29N" : "Open Copiloto 29N", group: d["cmd.gProject"], kw: "copiloto 29n pwa offline", run: () => window.open("https://copiloto-29n-mesa-8b-ahz8.vercel.app", "_blank", "noopener") },
       { label: d["showcase.openGithub"], group: d["cmd.gProject"], kw: "github windhawk repos", run: () => window.open("https://github.com/J44v11?tab=repositories", "_blank", "noopener") },
